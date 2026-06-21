@@ -9,7 +9,10 @@
     "name":"Default",
   },
   "defaultScriptType":1,
-  "Folders":[],
+  "Folders":[
+    {"$GMFolder":"","%Name":"Blocks","folderPath":"folders/Blocks.yy","name":"Blocks","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Entities","folderPath":"folders/Entities.yy","name":"Entities","resourceType":"GMFolder","resourceVersion":"2.0",},
+  ],
   "ForcedPrefabProjectReferences":[],
   "IncludedFiles":[],
   "isEcma":false,
@@ -19,7 +22,10 @@
   },
   "name":"JuniperJam2026",
   "resources":[
+    {"id":{"name":"obj_block_base","path":"objects/obj_block_base/obj_block_base.yy",},},
+    {"id":{"name":"obj_ex","path":"objects/obj_ex/obj_ex.yy",},},
     {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
+    {"id":{"name":"spr_block_base","path":"sprites/spr_block_base/spr_block_base.yy",},},
   ],
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
