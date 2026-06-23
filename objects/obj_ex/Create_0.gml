@@ -6,7 +6,8 @@ global.WorldTileWidth = ceil(room_width / global.TileWidth)
 global.WorldTileLength = ceil(room_height / global.TileLength)
 
 global.BlockTextureGroups = [
-	[spr_block_base],
+	[spr_block_base,spr_block_base_2],
+	[spr_block_path],
 	[spr_block_base_b]
 ]
 

@@ -23,7 +23,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+    "IDEVersion":"2024.14.4.222",
   },
   "name":"JuniperJam2026",
   "resources":[
@@ -33,8 +33,10 @@
     {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
     {"id":{"name":"scr_grid","path":"scripts/scr_grid/scr_grid.yy",},},
     {"id":{"name":"scr_random","path":"scripts/scr_random/scr_random.yy",},},
+    {"id":{"name":"spr_block_base_2","path":"sprites/spr_block_base_2/spr_block_base_2.yy",},},
     {"id":{"name":"spr_block_base_b","path":"sprites/spr_block_base_b/spr_block_base_b.yy",},},
     {"id":{"name":"spr_block_base","path":"sprites/spr_block_base/spr_block_base.yy",},},
+    {"id":{"name":"spr_block_path","path":"sprites/spr_block_path/spr_block_path.yy",},},
     {"id":{"name":"spr_block_shadow","path":"sprites/spr_block_shadow/spr_block_shadow.yy",},},
     {"id":{"name":"spr_decal_a","path":"sprites/spr_decal_a/spr_decal_a.yy",},},
     {"id":{"name":"spr_tile_elevation_map","path":"sprites/spr_tile_elevation_map/spr_tile_elevation_map.yy",},},
