@@ -26,7 +26,7 @@ for (var _i = 0; _i < global.WorldTileWidth; _i += 2) {
 	}
 }
 
-var _invisibleLayers = ["Tiles_Type","Tiles_Elevation"] //,"Decals"]
+var _invisibleLayers = ["Tiles_Type","Tiles_Elevation","Decals"]
 for (var _i = 0; _i < array_length(_invisibleLayers); _i++) {
 	layer_set_visible(layer_get_id(_invisibleLayers[_i]),false)
 }
@@ -34,17 +34,15 @@ for (var _i = 0; _i < array_length(_invisibleLayers); _i++) {
 mouseTilex = -1;
 mouseTiley = -1;
 
-show_debug_message(layer_get_all_elements(layer_get_id("Decals")))
-
-var _tileList = [];
-with obj_block_base {
-	array_push(_tileList,id);
-}
-array_sort(_tileList,function(_a,_b) {
-	return _a.tiley < _b.tiley;
-})
-
-tileList = _tileList
+//show_debug_message(layer_get_all_elements(layer_get_id("Decals")))
 
 var _decalsLayer = layer_get_id("Decals")
 var _decals = layer_get_all_elements(_decalsLayer);
+
+for (var _i = 0; _i < array_length(_decals); _i++) {
+	with instance_create_depth(0,0,0,obj_decal) {
+		x = layer_sprite_get_x(_decals[_i])
+		y = layer_sprite_get_y(_decals[_i])
+		sprite_index = layer_sprite_get_sprite(_decals[_i])
+	}
+}

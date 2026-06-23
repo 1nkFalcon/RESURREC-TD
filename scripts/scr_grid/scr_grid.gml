@@ -1,3 +1,33 @@
-function get_grid_coords(){
+function get_block_tile(_x,_y) {
+	with obj_block_base {
+		if tilex == _x && tiley == _y {
+			return id;
+		}
+	}
+	return noone;
+}
 
+function get_grid_coords(_x,_y){
+	static tileList = [];
+	
+	if array_length(tileList) == 0 {
+		var _tileList = [];
+		with obj_block_base {
+			array_push(_tileList,id);
+		}
+
+		array_sort(_tileList,function(_a,_b) {
+			return _b.tiley - _a.tiley;
+		})
+
+		tileList = _tileList
+	}
+	
+	for (var _i = 0; _i < array_length(tileList); _i++) {
+		var _t = tileList[_i]
+		if (abs(_x - _t.x) > global.TileWidth/2) continue;
+		if (_y < _t.y) continue;
+		return [_t.tilex,_t.tiley,_t]
+	}
+	return [-1,-1,noone]
 }

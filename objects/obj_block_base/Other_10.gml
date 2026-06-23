@@ -1,5 +1,5 @@
 x = tilex * global.TileWidth;
-y = tiley * global.TileLength;
+y = tiley * global.TileLength - tilez * global.TileHeight;
 
 var _lay_id = layer_get_id("Tiles_Elevation");
 var _map_id = layer_tilemap_get_id(_lay_id);
