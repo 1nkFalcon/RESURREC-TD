@@ -11,4 +11,4 @@ var _map_id = layer_tilemap_get_id(_lay_id);
 sprite_index = random_choice(global.BlockTextureGroups[tilemap_get( _map_id, tilex, tiley) & tile_index_mask]);
 
 //depth = -tiley*global.WorldTileWidth-tilex;
-depth = -tiley;
+depth = -tiley*global.WorldTileWidth+(tilex-global.WorldTileWidth);
