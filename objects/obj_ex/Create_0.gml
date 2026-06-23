@@ -25,7 +25,7 @@ for (var _i = 0; _i < global.WorldTileWidth; _i += 2) {
 	}
 }
 
-var _invisibleLayers = ["Tiles_Type","Tiles_Elevation","Decals"]
+var _invisibleLayers = ["Tiles_Type","Tiles_Elevation"] //,"Decals"]
 for (var _i = 0; _i < array_length(_invisibleLayers); _i++) {
 	layer_set_visible(layer_get_id(_invisibleLayers[_i]),false)
 }
@@ -46,3 +46,4 @@ array_sort(_tileList,function(_a,_b) {
 tileList = _tileList
 
 var _decalsLayer = layer_get_id("Decals")
+var _decals = layer_get_all_elements(_decalsLayer);
