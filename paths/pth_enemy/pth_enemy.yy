@@ -1,0 +1,23 @@
+{
+  "$GMPath":"",
+  "%Name":"pth_enemy",
+  "closed":false,
+  "kind":0,
+  "name":"pth_enemy",
+  "parent":{
+    "name":"Enemies",
+    "path":"folders/Entities/Enemies.yy",
+  },
+  "points":[
+    {"speed":100.0,"x":-32.0,"y":384.0,},
+    {"speed":100.0,"x":416.0,"y":384.0,},
+    {"speed":100.0,"x":672.0,"y":256.0,},
+    {"speed":100.0,"x":992.0,"y":544.0,},
+    {"speed":100.0,"x":1152.0,"y":288.0,},
+    {"speed":100.0,"x":1216.0,"y":576.0,},
+    {"speed":100.0,"x":1408.0,"y":512.0,},
+  ],
+  "precision":4,
+  "resourceType":"GMPath",
+  "resourceVersion":"2.0",
+}

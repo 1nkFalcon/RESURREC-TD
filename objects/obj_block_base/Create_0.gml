@@ -5,3 +5,5 @@ tilez = irandom(3);
 z = 0;
 
 init = false;
+
+base_sprite = 0;

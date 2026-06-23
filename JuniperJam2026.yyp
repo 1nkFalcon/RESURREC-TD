@@ -16,6 +16,7 @@
     {"$GMFolder":"","%Name":"Decals","folderPath":"folders/Decals.yy","name":"Decals","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Textures","folderPath":"folders/Decals/Textures.yy","name":"Textures","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Entities","folderPath":"folders/Entities.yy","name":"Entities","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Enemies","folderPath":"folders/Entities/Enemies.yy","name":"Enemies","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Scripts","folderPath":"folders/Scripts.yy","name":"Scripts","resourceType":"GMFolder","resourceVersion":"2.0",},
   ],
   "ForcedPrefabProjectReferences":[
@@ -33,6 +34,7 @@
     {"id":{"name":"obj_block_base","path":"objects/obj_block_base/obj_block_base.yy",},},
     {"id":{"name":"obj_decal","path":"objects/obj_decal/obj_decal.yy",},},
     {"id":{"name":"obj_ex","path":"objects/obj_ex/obj_ex.yy",},},
+    {"id":{"name":"pth_enemy","path":"paths/pth_enemy/pth_enemy.yy",},},
     {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
     {"id":{"name":"scr_grid","path":"scripts/scr_grid/scr_grid.yy",},},
     {"id":{"name":"scr_random","path":"scripts/scr_random/scr_random.yy",},},
