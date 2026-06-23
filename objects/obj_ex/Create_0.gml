@@ -26,6 +26,10 @@ for (var _i = 0; _i < global.WorldTileWidth; _i += 2) {
 	}
 }
 
+with obj_block_base {
+	event_user(0)
+}
+
 var _invisibleLayers = ["Tiles_Type","Tiles_Elevation","Decals"]
 for (var _i = 0; _i < array_length(_invisibleLayers); _i++) {
 	layer_set_visible(layer_get_id(_invisibleLayers[_i]),false)
@@ -45,4 +49,8 @@ for (var _i = 0; _i < array_length(_decals); _i++) {
 		y = layer_sprite_get_y(_decals[_i])
 		sprite_index = layer_sprite_get_sprite(_decals[_i])
 	}
+}
+
+with obj_decal {
+	event_user(0)
 }

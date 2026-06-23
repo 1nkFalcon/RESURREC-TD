@@ -25,9 +25,13 @@ function get_grid_coords(_x,_y){
 	
 	for (var _i = 0; _i < array_length(tileList); _i++) {
 		var _t = tileList[_i]
-		if (abs(_x - _t.x) > global.TileWidth/2) continue;
-		if (_y < _t.y) continue;
+		if (abs(_x - _t.x) > global.TileWidth) continue;
+			if (_y - _t.y + global.TileLength < 0.5 * abs(_x - _t.x)) continue;
 		return [_t.tilex,_t.tiley,_t]
 	}
 	return [-1,-1,noone]
+}
+
+function grid_get_depth(_x,_y) {
+	return -_y*global.WorldTileWidth+(_x-global.WorldTileWidth)
 }
