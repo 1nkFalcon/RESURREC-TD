@@ -1,0 +1,48 @@
+global.TileWidth = 16;
+global.TileLength = 8;
+global.TileHeight = 14;
+
+global.WorldTileWidth = ceil(room_width / global.TileWidth)
+global.WorldTileLength = ceil(room_height / global.TileLength)
+
+global.BlockTextureGroups = [
+	[spr_block_base],
+	[spr_block_base_b]
+]
+
+global.SpriteShadow = spr_block_shadow;
+
+for (var _i = 0; _i < global.WorldTileWidth; _i += 2) {
+		for (var _j = 0; _j < global.WorldTileLength; _j += 2) {
+		with instance_create_depth(0,0,0,obj_block_base) {
+			tilex = _i;
+			tiley = _j;
+		};
+		with instance_create_depth(0,0,0,obj_block_base) {
+			tilex = _i + 1;
+			tiley = _j + 1;
+		}
+	}
+}
+
+var _invisibleLayers = ["Tiles_Type","Tiles_Elevation","Decals"]
+for (var _i = 0; _i < array_length(_invisibleLayers); _i++) {
+	layer_set_visible(layer_get_id(_invisibleLayers[_i]),false)
+}
+
+mouseTilex = -1;
+mouseTiley = -1;
+
+show_debug_message(layer_get_all_elements(layer_get_id("Decals")))
+
+var _tileList = [];
+with obj_block_base {
+	array_push(_tileList,id);
+}
+array_sort(_tileList,function(_a,_b) {
+	return _a.tiley < _b.tiley;
+})
+
+tileList = _tileList
+
+var _decalsLayer = layer_get_id("Decals")
