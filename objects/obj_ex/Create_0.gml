@@ -69,4 +69,7 @@ for (var _i = 0; _i < _pathCount; _i++) {
 	path_change_point(pth_enemy,_i,_x,_y,_spd)
 }
 
+highlightedBlocks = [];
+highlightedColor = c_white;
+
 step = 0;

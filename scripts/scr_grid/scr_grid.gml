@@ -1,10 +1,19 @@
 function get_block_tile(_x,_y) {
-	with obj_block_base {
-		if tilex == _x && tiley == _y {
-			return id;
+	static blockList = [];
+	if !instance_exists(obj_block_base) return noone;
+	else if array_length(blockList) == 0 {
+		var _blockList = [];
+		for (var _i = 0; _i < global.WorldTileWidth; _i++) {
+			array_push(_blockList,array_create(global.WorldTileLength,noone))
 		}
+		with obj_block_base {
+			_blockList[tilex][tiley] = id;
+		}
+		blockList = _blockList;
 	}
-	return noone;
+	if _x < 0 || _x >= global.WorldTileWidth return noone;
+	if _y < 0 || _y >= global.WorldTileLength return noone;
+	return blockList[_x][_y];
 }
 
 function get_grid_coords(_x,_y){
