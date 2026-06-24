@@ -35,3 +35,13 @@ function get_grid_coords(_x,_y){
 function grid_get_depth(_x,_y) {
 	return -_y*global.WorldTileWidth+(_x-global.WorldTileWidth)
 }
+
+function grid_elevation_get(_x,_y) {
+	var _layid = layer_get_id("Tiles_Elevation");
+	var _mapid = layer_tilemap_get_id(_layid);
+	return tilemap_get( _mapid, _x, _y) & tile_index_mask;
+}
+
+function grid_elevation_get_point(_x,_y) {
+	return grid_elevation_get(floor(_x/global.TileWidth),floor(_y/global.TileLength)) * global.TileHeight;
+}

@@ -7,3 +7,5 @@ z = 0;
 init = false;
 
 base_sprite = 0;
+
+spr_custom = -1;

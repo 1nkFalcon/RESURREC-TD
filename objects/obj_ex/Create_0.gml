@@ -47,6 +47,7 @@ for (var _i = 0; _i < array_length(_decals); _i++) {
 	with instance_create_depth(0,0,0,obj_decal) {
 		x = layer_sprite_get_x(_decals[_i])
 		y = layer_sprite_get_y(_decals[_i])
+		y -= grid_elevation_get_point(x,y);
 		sprite_index = layer_sprite_get_sprite(_decals[_i])
 	}
 }
@@ -54,3 +55,18 @@ for (var _i = 0; _i < array_length(_decals); _i++) {
 with obj_decal {
 	event_user(0)
 }
+
+var _pathCount = path_get_number(pth_enemy);
+
+var _lay_id = layer_get_id("Tiles_Elevation");
+var _map_id = layer_tilemap_get_id(_lay_id);
+
+for (var _i = 0; _i < _pathCount; _i++) {
+	var _x = path_get_point_x(pth_enemy,_i)
+	var _y = path_get_point_y(pth_enemy,_i)
+	_y -= grid_elevation_get_point(clamp(_x,0,room_width),clamp(_y,0,room_height));
+	var _spd = path_get_point_speed(pth_enemy,_i)
+	path_change_point(pth_enemy,_i,_x,_y,_spd)
+}
+
+step = 0;
