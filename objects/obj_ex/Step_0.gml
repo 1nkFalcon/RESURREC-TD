@@ -1,5 +1,5 @@
-mouseTilex = -1;
-mouseTiley = -1;
+var _mouseTilex = -1;
+var _mouseTiley = -1;
 
 //with obj_block_base {
 //	sprite_index = spr_block_base
@@ -10,14 +10,37 @@ var _highlightedBlocks = [];
 var _coords = get_grid_coords(mouse_x,mouse_y);
 if instance_exists(_coords[2]) {
 	with _coords[2] {
+		_mouseTilex = tilex;
+		_mouseTiley = tiley;
 		array_push(_highlightedBlocks,id);
-		image_blend = c_red;
 	}
+}
+
+var _highlightRadius = 10;
+for (var _i = - _highlightRadius; _i <= _highlightRadius; _i++) {
+	for (var _j = - _highlightRadius; _j <= _highlightRadius; _j++) {
+		if (_i * _i + _j * _j > _highlightRadius * _highlightRadius) continue;
+		var _block = get_block_tile(_mouseTilex+_i,_mouseTiley+_j);
+		if !instance_exists(_block) continue;
+		array_push(_highlightedBlocks,_block);
+	}
+}
+
+for (var _i = 0; _i < array_length(_highlightedBlocks); _i++) {
+	_highlightedBlocks[_i].image_blend = c_red;
 }
 
 for (var _i = 0; _i < array_length(highlightedBlocks); _i++) {
 	if !array_contains(_highlightedBlocks,highlightedBlocks[_i]) {
 		highlightedBlocks[_i].image_blend = c_white;
+	}
+}
+
+if mouse_check_button_pressed(mb_left) {
+	with instance_create_depth(0,0,0,obj_tower_a) {
+		tilex = _mouseTilex;
+		tiley = _mouseTiley;
+		event_user(0);
 	}
 }
 

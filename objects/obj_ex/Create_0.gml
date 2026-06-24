@@ -61,6 +61,22 @@ var _pathCount = path_get_number(pth_enemy);
 var _lay_id = layer_get_id("Tiles_Elevation");
 var _map_id = layer_tilemap_get_id(_lay_id);
 
+var _pathLength = path_get_length(pth_enemy)
+
+pathElevationChanges = [];
+var _lastElevation = -1;
+
+for (var _i = 0; _i < _pathLength; _i += 4;) {
+	var _progress = _i/_pathLength
+	var _x = path_get_x(pth_enemy,_progress);
+	var _y = path_get_y(pth_enemy,_progress);
+	var _currentElevation = grid_elevation_get_point(_x,_y);
+	if _lastElevation != _currentElevation {
+		array_push(pathElevationChanges,[_progress,_currentElevation]);
+	}
+	_lastElevation = _currentElevation;
+}
+
 for (var _i = 0; _i < _pathCount; _i++) {
 	var _x = path_get_point_x(pth_enemy,_i)
 	var _y = path_get_point_y(pth_enemy,_i)
