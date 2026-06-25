@@ -56,3 +56,16 @@ function grid_elevation_get(_x,_y) {
 function grid_elevation_get_point(_x,_y) {
 	return grid_elevation_get(floor(_x/global.TileWidth),floor(_y/global.TileLength)) * global.TileHeight;
 }
+
+function find_tiles_radius(_tilex,_tiley,_radius) {
+	var _tiles = [];
+	for (var _i = - _radius; _i <= _radius; _i++) {
+		for (var _j = - _radius; _j <= _radius; _j++) {
+			if (_i * _i + _j * _j > _radius * _radius) continue;
+			var _block = get_block_tile(_tilex+_i,_tiley+_j);
+			if !instance_exists(_block) continue;
+			array_push(_tiles,_block);
+		}
+	}
+	return _tiles;
+}

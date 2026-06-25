@@ -16,15 +16,7 @@ if instance_exists(_coords[2]) {
 	}
 }
 
-var _highlightRadius = 10;
-for (var _i = - _highlightRadius; _i <= _highlightRadius; _i++) {
-	for (var _j = - _highlightRadius; _j <= _highlightRadius; _j++) {
-		if (_i * _i + _j * _j > _highlightRadius * _highlightRadius) continue;
-		var _block = get_block_tile(_mouseTilex+_i,_mouseTiley+_j);
-		if !instance_exists(_block) continue;
-		array_push(_highlightedBlocks,_block);
-	}
-}
+_highlightedBlocks = array_union(_highlightedBlocks,find_tiles_radius(_mouseTilex,_mouseTiley,10))
 
 for (var _i = 0; _i < array_length(_highlightedBlocks); _i++) {
 	_highlightedBlocks[_i].image_blend = c_red;
@@ -36,8 +28,8 @@ for (var _i = 0; _i < array_length(highlightedBlocks); _i++) {
 	}
 }
 
-if mouse_check_button_pressed(mb_left) {
-	with instance_create_depth(0,0,0,obj_tower_a) {
+if mouse_check_button_pressed(mb_any) {
+	with instance_create_depth(0,0,0,mouse_check_button_pressed(mb_left) ? obj_tower_a : obj_tower_d) {
 		tilex = _mouseTilex;
 		tiley = _mouseTiley;
 		event_user(0);

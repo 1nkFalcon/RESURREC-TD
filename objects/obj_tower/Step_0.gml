@@ -1,3 +1,6 @@
+anchorx = x;
+anchory = y - 48;
+
 var _enemiesInRange = [];
 
 var _towerx = tilex;
@@ -9,8 +12,12 @@ if cooldown <= 0 {
 		var _xdiff = tilex - _towerx;
 		var _ydiff = tiley - _towery;
 		if (_xdiff * _xdiff + _ydiff * _ydiff <= _towerRange * _towerRange) {
-			array_push(_enemiesInRange,id);
-			image_blend = c_red;
+			var _i = 0;
+			while (_i < array_length(_enemiesInRange) && _enemiesInRange[_i].path_position > path_position) {
+				_i++;
+			}
+			array_insert(_enemiesInRange,_i,id);
+			//image_blend = c_red;
 		}
 	}
 

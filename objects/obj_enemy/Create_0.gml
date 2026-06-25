@@ -1,4 +1,4 @@
-hp = 0;
+hp = 2;
 
 path_start(pth_enemy,0.5,path_action_stop,true);
 
@@ -11,3 +11,12 @@ elevation = -1;
 elevationIndex = 0;
 
 depth = -20000;
+depthIndex = 0;
+
+effectOffsetx = 0;
+effectOffsety = -16;
+
+anchorx = x;
+anchory = y - 16;
+
+slowed = false;

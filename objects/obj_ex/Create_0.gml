@@ -89,6 +89,23 @@ for (var _i = 0; _i < _pathCount; _i++) {
 	path_change_point(pth_enemy,_i,_x,_y,_spd)
 }
 
+pathDepthChanges = [];
+var _lastDepth = -1;
+
+for (var _i = 0; _i < _pathLength; _i += 4;) {
+	var _progress = _i/_pathLength
+	var _x = path_get_x(pth_enemy,_progress);
+	var _y = path_get_y(pth_enemy,_progress);
+	var _gridPos = get_grid_coords(_x,_y+8)
+	if instance_exists(_gridPos[2]) {
+		var _currentDepth = _gridPos[2].depth-2;
+		if _lastDepth != _currentDepth {
+			array_push(pathDepthChanges,[_progress,_currentDepth]);
+		}
+		_lastDepth = _currentDepth;
+	}
+}
+
 highlightedBlocks = [];
 highlightedColor = c_white;
 
@@ -99,16 +116,21 @@ function energy_modify(_amount) {
 	if _amount > 0 {
 		playerEnergy += _amount;
 		playerEnergy = min(playerEnergyMax,playerEnergy);
+	} else {
+		if -_amount > playerEnergy {
+			return false;
+		}
+		playerEnergy += _amount;
 	}
+	return true;
 }
 
-/*
-global.ParticleSystem = part_system_create(prt_main)
+global.ParticleSystem = part_system_create()
 
 //prt_main
 var _ps = global.ParticleSystem;
 
-//Emitter
+// Spark
 global.ParticleTypeElectric = part_type_create();
 part_type_shape(global.ParticleTypeElectric, pt_shape_disk);
 part_type_size(global.ParticleTypeElectric, 0.1, 0.1, 0, 0);
@@ -121,6 +143,46 @@ part_type_colour3(global.ParticleTypeElectric, $00D8FF, $FFE500, $00B2FF);
 part_type_alpha3(global.ParticleTypeElectric, 1, 1, 0);
 part_type_blend(global.ParticleTypeElectric, true);
 part_type_life(global.ParticleTypeElectric, 10, 20);
-*/
+
+// Trail
+global.ParticleTypeTrail = part_type_create();
+part_type_shape(global.ParticleTypeTrail, pt_shape_pixel);
+part_type_size(global.ParticleTypeTrail, 1, 1, 0, 0);
+part_type_scale(global.ParticleTypeTrail, 1, 1);
+part_type_speed(global.ParticleTypeTrail, 1, 1.5, -0.1, 0);
+part_type_direction(global.ParticleTypeTrail, 0, 360, 0, 0);
+part_type_orientation(global.ParticleTypeTrail, 0, 360, 0, 0, false);
+part_type_colour1(global.ParticleTypeTrail, $FFFFFF);
+part_type_alpha3(global.ParticleTypeTrail, 1, 1, 0);
+part_type_blend(global.ParticleTypeTrail, true);
+part_type_life(global.ParticleTypeTrail, 60, 60);
+
+// Fire
+global.ParticleTypeFire = part_type_create();
+part_type_shape(global.ParticleTypeFire, pt_shape_disk);
+part_type_size(global.ParticleTypeFire, 0.1, 0.1, 0, 0);
+part_type_scale(global.ParticleTypeFire, 0.2, 0.2);
+part_type_speed(global.ParticleTypeFire, 2, 2.5, -0.1, 0);
+part_type_direction(global.ParticleTypeFire, 70, 110, 0, 30);
+part_type_gravity(global.ParticleTypeFire, 0, 270);
+part_type_orientation(global.ParticleTypeFire, 90, 270, 0, 0, false);
+part_type_colour3(global.ParticleTypeFire, $00D8FF, $0090FF, $00B2FF);
+part_type_alpha3(global.ParticleTypeFire, 1, 1, 0);
+part_type_blend(global.ParticleTypeFire, true);
+part_type_life(global.ParticleTypeFire, 60, 180);
+
+// Spark
+global.ParticleTypeExplosion = part_type_create();
+part_type_shape(global.ParticleTypeExplosion, pt_shape_disk);
+part_type_size(global.ParticleTypeExplosion, 0.1, 0.1, 0, 0);
+part_type_scale(global.ParticleTypeExplosion, 0.2, 0.2);
+part_type_speed(global.ParticleTypeExplosion, 5, 10.5, -0.05, 0);
+part_type_direction(global.ParticleTypeExplosion, 70, 110, 0, 30);
+part_type_gravity(global.ParticleTypeExplosion, 0.5, 270);
+part_type_orientation(global.ParticleTypeExplosion, 90, 270, 0, 0, false);
+part_type_colour3(global.ParticleTypeExplosion, $00D8FF, $FFE500, $00B2FF);
+part_type_alpha3(global.ParticleTypeExplosion, 1, 1, 0);
+part_type_blend(global.ParticleTypeExplosion, true);
+part_type_life(global.ParticleTypeExplosion, 10, 20);
 
 step = 0;

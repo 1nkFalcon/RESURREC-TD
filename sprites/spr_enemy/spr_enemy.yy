@@ -1,10 +1,10 @@
 {
   "$GMSprite":"v2",
   "%Name":"spr_enemy",
-  "bboxMode":0,
-  "bbox_bottom":30,
+  "bboxMode":2,
+  "bbox_bottom":29,
   "bbox_left":3,
-  "bbox_right":24,
+  "bbox_right":23,
   "bbox_top":0,
   "collisionKind":1,
   "collisionTolerance":0,
