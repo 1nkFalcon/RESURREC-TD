@@ -48,6 +48,8 @@ function grid_get_depth(_x,_y) {
 function grid_elevation_get(_x,_y) {
 	var _layid = layer_get_id("Tiles_Elevation");
 	var _mapid = layer_tilemap_get_id(_layid);
+	_x = clamp(_x,0,tilemap_get_width(_mapid)-1)
+	_y = clamp(_y,0,tilemap_get_height(_mapid)-1)
 	return tilemap_get( _mapid, _x, _y) & tile_index_mask;
 }
 

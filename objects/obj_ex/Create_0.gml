@@ -17,7 +17,7 @@ global.BlockTextureGroups = [
 
 global.SpriteShadow = spr_block_shadow;
 
-for (var _i = 0; _i < global.WorldTileWidth; _i += 2) {
+for (var _i = 0; _i <= global.WorldTileWidth; _i += 2) {
 		for (var _j = 0; _j < global.WorldTileLength; _j += 2) {
 		with instance_create_depth(0,0,0,obj_block_base) {
 			tilex = _i;

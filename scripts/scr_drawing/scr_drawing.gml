@@ -23,6 +23,10 @@ function grid_sprites(_baseSprite,_elevation){
 	var _surfWidth = _spriteWidth;
 	var _surfHeight = _spriteHeight+_elevation*global.TileHeight
 	
+	if _surfWidth > 16000 || _surfHeight > 16000 {
+		show_debug_message("{0} {1} {2}",_surfHeight,_surfWidth,sprite_get_name(_baseSprite));
+	}
+	
 	var _surf = surface_create(_surfWidth,_surfHeight);
 	surface_set_target(_surf)
 	draw_clear_alpha(c_white,0);
