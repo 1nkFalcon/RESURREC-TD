@@ -102,7 +102,7 @@ function energy_modify(_amount) {
 	}
 }
 
-global.ParticleSystem = prt_main
+global.ParticleSystem = part_system_create(prt_main)
 
 //prt_main
 var _ps = global.ParticleSystem;
