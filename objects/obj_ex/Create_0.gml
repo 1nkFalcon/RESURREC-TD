@@ -18,7 +18,7 @@ global.BlockTextureGroups = [
 global.SpriteShadow = spr_block_shadow;
 
 for (var _i = 0; _i <= global.WorldTileWidth; _i += 2) {
-		for (var _j = 0; _j < global.WorldTileLength; _j += 2) {
+		for (var _j = 0; _j <= global.WorldTileLength; _j += 2) {
 		with instance_create_depth(0,0,0,obj_block_base) {
 			tilex = _i;
 			tiley = _j;
@@ -102,6 +102,7 @@ function energy_modify(_amount) {
 	}
 }
 
+/*
 global.ParticleSystem = part_system_create(prt_main)
 
 //prt_main
@@ -120,6 +121,6 @@ part_type_colour3(global.ParticleTypeElectric, $00D8FF, $FFE500, $00B2FF);
 part_type_alpha3(global.ParticleTypeElectric, 1, 1, 0);
 part_type_blend(global.ParticleTypeElectric, true);
 part_type_life(global.ParticleTypeElectric, 10, 20);
-
+*/
 
 step = 0;

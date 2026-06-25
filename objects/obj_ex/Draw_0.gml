@@ -3,4 +3,4 @@
 }*/
 
 depth = -10000
-part_system_drawit(global.ParticleSystem);
+//part_system_drawit(global.ParticleSystem);

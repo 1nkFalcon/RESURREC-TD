@@ -16,6 +16,8 @@ if cooldown <= 0 {
 
 	enemiesInRange = _enemiesInRange;
 	
+	attackFunction();
+	
 	cooldown = maxCooldown;
 }
 
