@@ -3,4 +3,4 @@
 }*/
 
 depth = -10000
-draw_path(pth_enemy,0,0,true);
+part_system_drawit(global.ParticleSystem);

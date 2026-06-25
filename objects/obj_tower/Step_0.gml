@@ -4,6 +4,8 @@ var _towerx = tilex;
 var _towery = tiley;
 var _towerRange = range;
 
+var _attackFunction = 0;
+
 with obj_enemy {
 	var _xdiff = tilex - _towerx;
 	var _ydiff = tiley - _towery;
@@ -12,3 +14,5 @@ with obj_enemy {
 		image_blend = c_red;
 	}
 }
+
+enemiesInRange = _enemiesInRange;

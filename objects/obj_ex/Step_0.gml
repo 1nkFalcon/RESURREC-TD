@@ -55,8 +55,16 @@ var _cameraHeight = camera_get_view_height(view_camera[0])
 var _camerax = camera_get_view_x(view_camera[0])
 var _cameray = camera_get_view_y(view_camera[0])
 
-var _targetCamerax = 0 + _mouseRelativex * (room_width - _cameraWidth);
-var _targetCameray = 0 + _mouseRelativey * (room_height - _cameraHeight);
+var _targetCamerax;
+
+if _mouseRelativex >= enemyMouseBuffer {
+	_targetCamerax = room_width - _cameraWidth;
+} else {
+	_mouseRelativex *= 1/enemyMouseBuffer;
+	_targetCamerax = _mouseRelativex * (room_width - enemyWorldBuffer/2 - _cameraWidth);
+}
+
+var _targetCameray = _mouseRelativey * (room_height - _cameraHeight);
 
 camera_set_view_pos(view_camera[0],
 	_camerax+(_targetCamerax-_camerax)/8,

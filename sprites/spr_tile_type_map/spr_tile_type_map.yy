@@ -2,7 +2,7 @@
   "$GMSprite":"v2",
   "%Name":"spr_tile_type_map",
   "bboxMode":0,
-  "bbox_bottom":8,
+  "bbox_bottom":17,
   "bbox_left":0,
   "bbox_right":66,
   "bbox_top":0,

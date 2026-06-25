@@ -5,10 +5,14 @@ global.TileHeight = 14;
 global.WorldTileWidth = ceil(room_width / global.TileWidth)
 global.WorldTileLength = ceil(room_height / global.TileLength)
 
+enemyMouseBuffer = 0.8;
+enemyWorldBuffer = 512;
+
 global.BlockTextureGroups = [
-	[spr_block_base,spr_block_base_2],
-	[spr_block_path],
-	[spr_block_base_b]
+	[spr_block_a_0,spr_block_a_1],
+	[spr_block_c_0],
+	[spr_block_b_0],
+	[spr_block_d_0]
 ]
 
 global.SpriteShadow = spr_block_shadow;
@@ -87,5 +91,35 @@ for (var _i = 0; _i < _pathCount; _i++) {
 
 highlightedBlocks = [];
 highlightedColor = c_white;
+
+playerEnergy = 0;
+playerEnergyMax = 100;
+
+function energy_modify(_amount) {
+	if _amount > 0 {
+		playerEnergy += _amount;
+		playerEnergy = min(playerEnergyMax,playerEnergy);
+	}
+}
+
+global.ParticleSystem = prt_main
+
+//prt_main
+var _ps = global.ParticleSystem;
+
+//Emitter
+global.ParticleTypeElectric = part_type_create();
+part_type_shape(global.ParticleTypeElectric, pt_shape_disk);
+part_type_size(global.ParticleTypeElectric, 0.1, 0.1, 0, 0);
+part_type_scale(global.ParticleTypeElectric, 0.2, 0.2);
+part_type_speed(global.ParticleTypeElectric, 5, 5.5, -0.2, 0);
+part_type_direction(global.ParticleTypeElectric, 70, 110, 0, 30);
+part_type_gravity(global.ParticleTypeElectric, 0.5, 270);
+part_type_orientation(global.ParticleTypeElectric, 90, 270, 0, 0, false);
+part_type_colour3(global.ParticleTypeElectric, $00D8FF, $FFE500, $00B2FF);
+part_type_alpha3(global.ParticleTypeElectric, 1, 1, 0);
+part_type_blend(global.ParticleTypeElectric, true);
+part_type_life(global.ParticleTypeElectric, 10, 20);
+
 
 step = 0;

@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_block_base",
-    "path":"sprites/spr_block_base/spr_block_base.yy",
+    "name":"spr_block_a_0",
+    "path":"sprites/spr_block_a_0/spr_block_a_0.yy",
   },
   "spriteMaskId":null,
   "visible":true,
