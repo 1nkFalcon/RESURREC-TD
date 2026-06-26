@@ -15,24 +15,32 @@ var _highlightedBlocks = [];
 
 var _placeable = false;
 
+var _hasTower = array_length(global.TowerQueue) >= 1;
+var _hasSpell = array_length(global.SpellQueue) >= 1;
+
 if global.interactionLayer == InteractionLayers.Game && mouse_x < room_width - enemyWorldBuffer {
 	var _coords = get_grid_coords(mouse_x,mouse_y);
 	if instance_exists(_coords[2]) {
 		instance_destroy(obj_tower_ghost)
 		instance_destroy(obj_spell_ghost)
-		var _ghostBlock = global.TowerQueue[0].sprite;
-		var _ghostSpell = global.SpellQueue[0].sprite;
+		
+		var _ghostBlock = _hasTower ? global.TowerQueue[0].sprite : -1;
+		var _ghostSpell = _hasSpell ? global.SpellQueue[0].sprite : -1;
 		with _coords[2] {
 			_mouseTilex = tilex;
 			_mouseTiley = tiley;
 			_mouseTileBlock = id;
 			_placeable = placeable;
 			array_push(_highlightedBlocks,id);
-			with instance_create_depth(x,y,depth-1,obj_tower_ghost) {
-				sprite_index = _ghostBlock;
+			if _hasTower {
+				with instance_create_depth(x,y,depth-1,obj_tower_ghost) {
+					sprite_index = _ghostBlock;
+				}
 			}
-			with instance_create_depth(x,y-64,depth-1,obj_spell_ghost) {
-				sprite_index = _ghostSpell;
+			if _hasSpell {
+				with instance_create_depth(x,y-64,depth-1,obj_spell_ghost) {
+					sprite_index = _ghostSpell;
+				}
 			}
 		}
 	}
@@ -50,9 +58,12 @@ for (var _i = 0; _i < array_length(highlightedBlocks); _i++) {
 	}
 }
 
-if global.interactionLayer == InteractionLayers.Game && !_clickWheel && mouse_check_button_pressed(mb_any) && _placeable {
+var _placeTower = mouse_check_button_pressed(mb_left) && _hasTower
+var _placeSpell = mouse_check_button_pressed(mb_right) && _hasSpell
+
+if global.interactionLayer == InteractionLayers.Game && !_clickWheel && (_placeTower || _placeSpell) && _placeable {
 	if !instance_exists(_mouseTileBlock.attachedTower) {
-		var _type = mouse_check_button_pressed(mb_left)
+		var _type = _placeTower
 		with instance_create_depth(0,0,0,_type ? global.TowerQueue[0].object : global.SpellQueue[0].object) {
 			tilex = _mouseTilex;
 			tiley = _mouseTiley;
@@ -91,12 +102,11 @@ if _mouseRelativex >= enemyMouseBuffer {
 
 var _targetCameray = _mouseRelativey * (room_height - _cameraHeight);
 
-camera_set_view_pos(view_camera[0],
-	_camerax+(_targetCamerax-_camerax)/8,
-	_cameray+(_targetCameray-_cameray)/8);
+if global.interactionLayer == InteractionLayers.Game
+	camera_set_view_pos(view_camera[0],
+		_camerax+(_targetCamerax-_camerax)/8,
+		_cameray+(_targetCameray-_cameray)/8);
 
-if step % 30 == 0 {
-	instance_create_depth(0,0,0,obj_enemy)
-}
+spellProgress += 1/(60*30)
 
 step++;

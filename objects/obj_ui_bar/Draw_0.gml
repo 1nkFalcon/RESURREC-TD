@@ -1,3 +1,5 @@
+draw_set_color(c_white);
+
 if layout == BarLayouts.horizontal {
 	draw_rectangle(x,y-4,x+barProgress*(bbox_right-bbox_left),y+4,false);
 } else {

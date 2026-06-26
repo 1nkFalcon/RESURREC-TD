@@ -30,6 +30,8 @@ if slowed && !place_meeting(x,y,obj_hole) {
 //var _tile = get_block_tile(tilex,tiley);
 //if instance_exists(_tile) _tile.image_blend = c_blue;
 
+image_blend = make_color_hsv(0,0,100+155*hp/maxHp);
+
 if hp <= 0 {
 	instance_create_depth(x,y,depth,obj_drop);
 	instance_destroy();

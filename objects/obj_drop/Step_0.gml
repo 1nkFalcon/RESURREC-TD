@@ -3,8 +3,9 @@ if !collected {
 		instance_destroy();
 	}
 	
-	if point_distance(mouse_x,mouse_y,x,y) < 128 {
+	if global.interactionLayer == InteractionLayers.Game &&  point_distance(mouse_x,mouse_y,x,y) < 128 {
 		collected = true;
+		audio_play_sound(snd_orbget,0,false,,,PITCH);
 		move_gui_coords();
 	}
 	
@@ -15,6 +16,7 @@ if !collected {
 	speed += 0.2;
 	if point_distance(x,y,obj_ui_bar_spell.x,obj_ui_bar_spell.y) <= speed {
 		obj_ex.spellProgress += 0.02;
+		audio_play_sound(snd_orbcollect,0,false,,,PITCH);
 		instance_destroy();
 	}
 	image_alpha = 1;

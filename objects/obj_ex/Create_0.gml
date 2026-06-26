@@ -206,11 +206,6 @@ function add_spell(_num) {
 	array_push(global.SpellQueue,variable_clone(global.SpellTypes[_num]))
 }
 
-repeat (100) {
-	add_tower(irandom(3));
-	add_spell(irandom(1));
-}
-
 evilProgress = 0;
 
 global.ParticleSystem = part_system_create()

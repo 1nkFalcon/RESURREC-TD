@@ -2,7 +2,7 @@ collected = false;
 
 flash = 0;
 
-maxLifespan = 300;
+maxLifespan = 600;
 lifespan = maxLifespan;
 
 speed = 0;
@@ -20,3 +20,5 @@ function move_gui_coords() {
 	x = (x - _camerax) * _guiWidth / _cameraWidth;
 	y = (y - _cameray) * _guiHeight / _cameraHeight;
 }
+
+audio_play_sound(snd_orbspawn,0,false,,,PITCH);
