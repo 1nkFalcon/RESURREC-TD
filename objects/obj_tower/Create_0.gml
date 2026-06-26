@@ -9,3 +9,4 @@ maxCooldown = 0;
 attackFunction = function() {}
 
 enemiesInRange = [];
+boostDuration = 0;

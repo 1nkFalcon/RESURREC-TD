@@ -1,5 +1,11 @@
+global.guiMousex = device_mouse_x_to_gui(0)
+global.guiMousey = device_mouse_y_to_gui(0)
+
+var _clickWheel = point_distance(obj_ui_spinwheel.truex,obj_ui_spinwheel.truey,global.guiMousex,global.guiMousey) <= obj_ui_spinwheel.scale * 96;
+
 var _mouseTilex = -1;
 var _mouseTiley = -1;
+var _mouseTileBlock = noone;
 
 //with obj_block_base {
 //	sprite_index = spr_block_base
@@ -7,19 +13,35 @@ var _mouseTiley = -1;
 
 var _highlightedBlocks = [];
 
-var _coords = get_grid_coords(mouse_x,mouse_y);
-if instance_exists(_coords[2]) {
-	with _coords[2] {
-		_mouseTilex = tilex;
-		_mouseTiley = tiley;
-		array_push(_highlightedBlocks,id);
+var _placeable = false;
+
+if global.interactionLayer == InteractionLayers.Game && mouse_x < room_width - enemyWorldBuffer {
+	var _coords = get_grid_coords(mouse_x,mouse_y);
+	if instance_exists(_coords[2]) {
+		instance_destroy(obj_tower_ghost)
+		instance_destroy(obj_spell_ghost)
+		var _ghostBlock = global.TowerQueue[0].sprite;
+		var _ghostSpell = global.SpellQueue[0].sprite;
+		with _coords[2] {
+			_mouseTilex = tilex;
+			_mouseTiley = tiley;
+			_mouseTileBlock = id;
+			_placeable = placeable;
+			array_push(_highlightedBlocks,id);
+			with instance_create_depth(x,y,depth-1,obj_tower_ghost) {
+				sprite_index = _ghostBlock;
+			}
+			with instance_create_depth(x,y-64,depth-1,obj_spell_ghost) {
+				sprite_index = _ghostSpell;
+			}
+		}
 	}
-}
 
-_highlightedBlocks = array_union(_highlightedBlocks,find_tiles_radius(_mouseTilex,_mouseTiley,10))
+	_highlightedBlocks = array_union(_highlightedBlocks,find_tiles_radius(_mouseTilex,_mouseTiley,10))
 
-for (var _i = 0; _i < array_length(_highlightedBlocks); _i++) {
-	_highlightedBlocks[_i].image_blend = c_red;
+	for (var _i = 0; _i < array_length(_highlightedBlocks); _i++) {
+		_highlightedBlocks[_i].image_blend = _placeable ? c_green : c_red;
+	}
 }
 
 for (var _i = 0; _i < array_length(highlightedBlocks); _i++) {
@@ -28,18 +50,29 @@ for (var _i = 0; _i < array_length(highlightedBlocks); _i++) {
 	}
 }
 
-if mouse_check_button_pressed(mb_any) {
-	with instance_create_depth(0,0,0,mouse_check_button_pressed(mb_left) ? obj_tower_a : obj_tower_d) {
-		tilex = _mouseTilex;
-		tiley = _mouseTiley;
-		event_user(0);
+if global.interactionLayer == InteractionLayers.Game && !_clickWheel && mouse_check_button_pressed(mb_any) && _placeable {
+	if !instance_exists(_mouseTileBlock.attachedTower) {
+		var _type = mouse_check_button_pressed(mb_left)
+		with instance_create_depth(0,0,0,_type ? global.TowerQueue[0].object : global.SpellQueue[0].object) {
+			tilex = _mouseTilex;
+			tiley = _mouseTiley;
+			event_user(0);
+			if _type {
+				_mouseTileBlock.attachedTower = id;
+			}
+		}
+		if _type == 1 {
+			array_shift(global.TowerQueue)
+		} else {
+			array_shift(global.SpellQueue)
+		}
 	}
 }
 
 highlightedBlocks = _highlightedBlocks;
 
-var _mouseRelativex = device_mouse_x_to_gui(0) / display_get_gui_width();
-var _mouseRelativey = device_mouse_y_to_gui(0) / display_get_gui_height();
+var _mouseRelativex = global.guiMousex / display_get_gui_width();
+var _mouseRelativey = global.guiMousey / display_get_gui_height();
 
 var _cameraWidth = camera_get_view_width(view_camera[0])
 var _cameraHeight = camera_get_view_height(view_camera[0])

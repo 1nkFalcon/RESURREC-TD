@@ -1,3 +1,13 @@
+global.guiMousex = 0;
+global.guiMousey = 0;
+
+enum InteractionLayers {
+	Game,
+	Wheel
+}
+
+global.interactionLayer = InteractionLayers.Game;
+
 global.TileWidth = 16;
 global.TileLength = 8;
 global.TileHeight = 14;
@@ -7,13 +17,6 @@ global.WorldTileLength = ceil(room_height / global.TileLength)
 
 enemyMouseBuffer = 0.8;
 enemyWorldBuffer = 512;
-
-global.BlockTextureGroups = [
-	[spr_block_a_0,spr_block_a_1],
-	[spr_block_c_0],
-	[spr_block_b_0],
-	[spr_block_d_0]
-]
 
 global.SpriteShadow = spr_block_shadow;
 
@@ -125,6 +128,91 @@ function energy_modify(_amount) {
 	return true;
 }
 
+function tower_type(_sprite,_object,_name,_description,_range=10) constructor {
+	sprite = _sprite;
+	object = _object;
+	name = _name;
+	description = _description;
+	range = _range;
+}
+
+global.TowerTypes = [
+	new tower_type(
+		spr_tower_a,
+		obj_tower_a,
+		"Generator",
+		"Generates energy from up to 10 nearby enemies."),
+	new tower_type(
+		spr_tower_b,
+		obj_tower_b,
+		"Artillery",
+		"Shoots at up to 3 nearby enemies, dealing low damage."),
+	new tower_type(
+		spr_tower_c,
+		obj_tower_c,
+		"Tar Spiller",
+		"Slows an area around a random enemy, slowing enemies."),
+	new tower_type(
+		spr_tower_d,
+		obj_tower_d,
+		"Tesla",
+		"Hits a random single enemy within range, dealing high damage on a long cooldown.")
+]
+
+global.TowerQueue = [];
+
+towerProgress = 0;
+
+function add_tower(_num) {
+	array_push(global.TowerQueue,variable_clone(global.TowerTypes[_num]))
+}
+
+function spell_type(_sprite,_object,_name,_description,_range=10) constructor {
+	sprite = _sprite;
+	object = _object;
+	name = _name;
+	description = _description;
+	range = _range;
+}
+
+global.SpellTypes = [
+	new spell_type(
+		spr_spell_a,
+		obj_spell_a,
+		"Boost",
+		"Boosts nearby towers for a short duration."),
+	new spell_type(
+		spr_spell_b,
+		obj_spell_b,
+		"Ruin",
+		"Deals damage in an area for a short duration.") /*,
+	new spell_type(
+		spr_tower_c,
+		obj_tower_c,
+		"Tar Spiller",
+		"Slows an area around a random enemy, slowing enemies."),
+	new spell_type(
+		spr_tower_c,
+		obj_tower_c,
+		"Tesla",
+		"Hits a random single enemy within range, dealing high damage on a long cooldown.") */
+]
+
+global.SpellQueue = [];
+
+spellProgress = 0;
+
+function add_spell(_num) {
+	array_push(global.SpellQueue,variable_clone(global.SpellTypes[_num]))
+}
+
+repeat (100) {
+	add_tower(irandom(3));
+	add_spell(irandom(1));
+}
+
+evilProgress = 0;
+
 global.ParticleSystem = part_system_create()
 
 //prt_main
@@ -184,5 +272,19 @@ part_type_colour3(global.ParticleTypeExplosion, $00D8FF, $FFE500, $00B2FF);
 part_type_alpha3(global.ParticleTypeExplosion, 1, 1, 0);
 part_type_blend(global.ParticleTypeExplosion, true);
 part_type_life(global.ParticleTypeExplosion, 10, 20);
+
+// Stim
+global.ParticleTypeStim = part_type_create();
+part_type_shape(global.ParticleTypeStim, pt_shape_disk);
+part_type_size(global.ParticleTypeStim, 0.1, 0.1, 0, 0);
+part_type_scale(global.ParticleTypeStim, 0.2, 0.2);
+part_type_speed(global.ParticleTypeStim, 2, 2.5, 0.1, 0);
+part_type_direction(global.ParticleTypeStim, 70, 110, 0, 30);
+part_type_gravity(global.ParticleTypeStim, 0, 270);
+part_type_orientation(global.ParticleTypeStim, 90, 270, 0, 0, false);
+part_type_colour3(global.ParticleTypeStim, $0000FF, $00FF11, $00B2FF);
+part_type_alpha3(global.ParticleTypeStim, 1, 1, 0);
+part_type_blend(global.ParticleTypeStim, true);
+part_type_life(global.ParticleTypeStim, 60, 180);
 
 step = 0;

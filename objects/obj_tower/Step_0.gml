@@ -28,4 +28,6 @@ if cooldown <= 0 {
 	cooldown = maxCooldown;
 }
 
-cooldown--;
+cooldown -= 1 + 3 * boostDuration;
+boostDuration -= 1/300;
+boostDuration = max(0,boostDuration);

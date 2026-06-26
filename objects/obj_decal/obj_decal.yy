@@ -9,7 +9,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Decals",
-    "path":"folders/Decals.yy",
+    "path":"folders/World Objects/Decals.yy",
   },
   "parentObjectId":null,
   "persistent":false,

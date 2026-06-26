@@ -11,7 +11,13 @@ var _mapheight = tilemap_get_height(_mapid);
 var _tilex = clamp(tilex,0,_mapwidth-1);
 var _tiley = clamp(tiley,0,_mapheight-1);
 
-var _tiles = global.BlockTextureGroups[tilemap_get( _mapid, _tilex, _tiley) & tile_index_mask];
+tileType = tilemap_get( _mapid, _tilex, _tiley) & tile_index_mask;
+
+if (tileType == 0) {
+	placeable = true;
+}
+
+var _tiles = global.BlockTextureGroups[tileType];
 base_sprite = _tiles[round(perlin_choice(tilex,tiley) * (array_length(_tiles)-1))];
 
 x = tilex * global.TileWidth;

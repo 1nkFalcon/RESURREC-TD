@@ -1,19 +1,20 @@
 {
   "$GMObject":"",
-  "%Name":"obj_ui_energybar",
+  "%Name":"obj_ui_queuetop_spell",
   "eventList":[
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_ui_energybar",
+  "name":"obj_ui_queuetop_spell",
   "overriddenProperties":[],
   "parent":{
-    "name":"Bars",
-    "path":"folders/UI/Objects/Bars.yy",
+    "name":"Queues",
+    "path":"folders/UI/Objects/Queues.yy",
   },
   "parentObjectId":{
-    "name":"obj_ui_bar",
-    "path":"objects/obj_ui_bar/obj_ui_bar.yy",
+    "name":"obj_ui_queuetop",
+    "path":"objects/obj_ui_queuetop/obj_ui_queuetop.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,
@@ -33,8 +34,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_energybar",
-    "path":"sprites/spr_energybar/spr_energybar.yy",
+    "name":"spr_queue",
+    "path":"sprites/spr_queue/spr_queue.yy",
   },
   "spriteMaskId":null,
   "visible":true,

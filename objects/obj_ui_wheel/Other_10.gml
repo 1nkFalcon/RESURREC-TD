@@ -1,0 +1,1 @@
+timeSinceLast = array_create(options,0)

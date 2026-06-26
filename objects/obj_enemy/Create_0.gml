@@ -20,3 +20,9 @@ anchorx = x;
 anchory = y - 16;
 
 slowed = false;
+
+damageModifier = 1;
+
+function take_damage(_dmg) {
+	hp -= _dmg * damageModifier;
+}

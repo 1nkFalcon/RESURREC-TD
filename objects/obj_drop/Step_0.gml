@@ -1,0 +1,23 @@
+if !collected {
+	if lifespan <= 0 {
+		instance_destroy();
+	}
+	
+	if point_distance(mouse_x,mouse_y,x,y) < 128 {
+		collected = true;
+		move_gui_coords();
+	}
+	
+	flash += 2*pi/360*(maxLifespan-lifespan)/5;
+	image_alpha = (1+sin(flash))/2
+} else {
+	direction = point_direction(x,y,obj_ui_bar_spell.x,obj_ui_bar_spell.y)
+	speed += 0.2;
+	if point_distance(x,y,obj_ui_bar_spell.x,obj_ui_bar_spell.y) <= speed {
+		obj_ex.spellProgress += 0.02;
+		instance_destroy();
+	}
+	image_alpha = 1;
+}
+
+lifespan--;

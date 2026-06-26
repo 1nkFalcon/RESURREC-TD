@@ -26,7 +26,7 @@
   "origin":9,
   "parent":{
     "name":"Textures",
-    "path":"folders/Decals/Textures.yy",
+    "path":"folders/World Objects/Decals/Textures.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

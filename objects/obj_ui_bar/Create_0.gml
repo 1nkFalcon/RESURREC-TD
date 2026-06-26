@@ -3,6 +3,6 @@ enum BarLayouts {
 	vertical
 }
 
-layout = BarLayouts.vertical;
+layout = BarLayouts.horizontal;
 
 barProgress = 0;

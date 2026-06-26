@@ -1,0 +1,1 @@
+draw_sprite_ext(sprite_index,0,truex,truey,scale,scale,image_angle,c_white,1);

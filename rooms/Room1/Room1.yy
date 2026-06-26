@@ -8,6 +8,15 @@
   "instanceCreationOrder":[
     {"name":"inst_6F0CCBF5","path":"rooms/Room1/Room1.yy",},
     {"name":"inst_7CE7CDAD","path":"roomui/RoomUI/RoomUI.yy",},
+    {"name":"inst_636195DD","path":"roomui/RoomUI/RoomUI.yy",},
+    {"name":"inst_3F9EBCFB","path":"roomui/RoomUI/RoomUI.yy",},
+    {"name":"inst_2FD13FAA","path":"roomui/RoomUI/RoomUI.yy",},
+    {"name":"inst_1E3CAC1E","path":"roomui/RoomUI/RoomUI.yy",},
+    {"name":"inst_67ADE2DC","path":"roomui/RoomUI/RoomUI.yy",},
+    {"name":"inst_2515B31E","path":"roomui/RoomUI/RoomUI.yy",},
+    {"name":"inst_2F21F808","path":"roomui/RoomUI/RoomUI.yy",},
+    {"name":"inst_71BDB2F9","path":"rooms/Room1/Room1.yy",},
+    {"name":"inst_58457521","path":"roomui/RoomUI/RoomUI.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -17,6 +26,7 @@
     {"$GMRPathLayer":"","%Name":"Path_1","colour":4278190335,"depth":-19900,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Path_1","pathId":{"name":"pth_enemy","path":"paths/pth_enemy/pth_enemy.yy",},"properties":[],"resourceType":"GMRPathLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRInstanceLayer":"","%Name":"Game_Objects","depth":-19800,"effectEnabled":true,"effectType":null,"gridX":16,"gridY":4,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
         {"$GMRInstance":"v4","%Name":"inst_6F0CCBF5","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6F0CCBF5","objectId":{"name":"obj_ex","path":"objects/obj_ex/obj_ex.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":-48.0,"y":-36.0,},
+        {"$GMRInstance":"v4","%Name":"inst_71BDB2F9","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_71BDB2F9","objectId":{"name":"obj_skelly","path":"objects/obj_skelly/obj_skelly.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":1600.0,"y":364.0,},
       ],"layers":[],"name":"Game_Objects","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRAssetLayer":"","%Name":"Decals","assets":[
         {"$GMRSpriteGraphic":"v1","%Name":"graphic_5DF465D4","animationSpeed":1.0,"colour":4294967295,"frozen":false,"headPosition":0.0,"ignore":false,"inheritedItemId":null,"inheritItemSettings":false,"name":"graphic_5DF465D4","resourceType":"GMRSpriteGraphic","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"spriteId":{"name":"spr_decal_a","path":"sprites/spr_decal_a/spr_decal_a.yy",},"x":640.0,"y":192.0,},
@@ -25,7 +35,7 @@
         {"$GMRSpriteGraphic":"v1","%Name":"graphic_4B93504A","animationSpeed":1.0,"colour":4294967295,"frozen":false,"headPosition":0.0,"ignore":false,"inheritedItemId":null,"inheritItemSettings":false,"name":"graphic_4B93504A","resourceType":"GMRSpriteGraphic","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"spriteId":{"name":"spr_decal_a","path":"sprites/spr_decal_a/spr_decal_a.yy",},"x":288.0,"y":96.0,},
         {"$GMRSpriteGraphic":"v1","%Name":"graphic_59D16498","animationSpeed":1.0,"colour":4294967295,"frozen":false,"headPosition":0.0,"ignore":false,"inheritedItemId":null,"inheritItemSettings":false,"name":"graphic_59D16498","resourceType":"GMRSpriteGraphic","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"spriteId":{"name":"spr_decal_a","path":"sprites/spr_decal_a/spr_decal_a.yy",},"x":160.0,"y":320.0,},
         {"$GMRSpriteGraphic":"v1","%Name":"graphic_481F9E25","animationSpeed":1.0,"colour":4294967295,"frozen":false,"headPosition":0.0,"ignore":false,"inheritedItemId":null,"inheritItemSettings":false,"name":"graphic_481F9E25","resourceType":"GMRSpriteGraphic","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"spriteId":{"name":"spr_decal_castle","path":"sprites/spr_decal_castle/spr_decal_castle.yy",},"x":1600.0,"y":512.0,},
-      ],"depth":-1000,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Decals","properties":[],"resourceType":"GMRAssetLayer","resourceVersion":"2.0","userdefinedDepth":true,"visible":false,},
+      ],"depth":-1000,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Decals","properties":[],"resourceType":"GMRAssetLayer","resourceVersion":"2.0","userdefinedDepth":true,"visible":true,},
     {"$GMRTileLayer":"","%Name":"Tiles_Type","depth":-900,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Tiles_Type","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":112,"SerialiseWidth":118,"TileCompressedData":[
           -84,0,-6,3,1,0,-27,3,-86,0,2,3,0,-30,3,-83,0,3,3,0,0,-4,3,1,0,-27,3,-83,0,-2,3,1,0,-3,3,-2,0,-27,3,-83,
           0,1,3,-3,0,-2,3,1,0,-28,3,-84,0,5,3,0,3,3,0,-29,3,-82,0,3,3,0,0,-3,3,3,0,3,0,-27,3,-82,0,2,3,0,-34,3,

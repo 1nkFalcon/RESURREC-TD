@@ -31,6 +31,7 @@ if slowed && !place_meeting(x,y,obj_hole) {
 //if instance_exists(_tile) _tile.image_blend = c_blue;
 
 if hp <= 0 {
+	instance_create_depth(x,y,depth,obj_drop);
 	instance_destroy();
 }
 
