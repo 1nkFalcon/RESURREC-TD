@@ -36,13 +36,7 @@ function grid_sprites(_baseSprite,_elevation){
 		//var _y = _spriteOriginy * global.TileLength - _i * global.TileHeight;
 		var _y = _surfHeight - _spriteHeight + _spriteOriginy - _i * global.TileHeight;
 
-		var _col = make_color_hsv(0,0,255-20*_i-1*tiley);
-		var _red = 0xFF0000 & (_col + (0) << 16);
-		var _green = 0x00FF00 & (_col + 0 << 8);
-		var _blue = 0x0000FF & (_col + 0 << 0);
-		var _blend = _red | _green | _blue
-
-		//var _blend = make_color_hsv(0,0,255-20*_i);
+		var _blend = make_color_hsv(0,0,255-20*(_i-1));
 	
 		draw_sprite_ext(_baseSprite,0,_x,_y,1,1,0,_blend,1);
 	}
