@@ -318,4 +318,6 @@ part_type_life(global.ParticleTypeRuin, 60, 180);
 step = 0;
 gameTime = 0;
 
+playerLives = 100;
+
 audio_play_sound(mus_main,10,1);

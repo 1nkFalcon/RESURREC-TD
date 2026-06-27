@@ -1,0 +1,1 @@
+lifeShake = 0;

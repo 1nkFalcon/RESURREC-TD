@@ -60,6 +60,13 @@ if _stopped && !stopped {
 	path_speed = oldSpeed;
 }
 
+if path_position >= 1 {
+	obj_game.playerLives --;
+	obj_ui_timer.lifeShake = 1;
+	audio_play_sound(snd_damage,2,0)
+	instance_destroy();
+}
+
 if !_stopped {
 	step++;
 	vulnerableDuration --;

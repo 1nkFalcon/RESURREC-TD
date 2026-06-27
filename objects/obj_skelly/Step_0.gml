@@ -3,7 +3,7 @@ if obj_controller.gainEvilSpeed {
 	wheelSpeed -= 0.02;
 }
 if obj_controller.gainEvilPower {
-	wheelBaseSpeed += 0.001
+	wheelBaseSpeed += 0.0005
 	obj_game.evilProgress += abs(wheelSpeed) / 40000;
 }
 

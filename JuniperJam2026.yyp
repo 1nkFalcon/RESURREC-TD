@@ -117,6 +117,7 @@
     {"id":{"name":"mus_main","path":"sounds/mus_main/mus_main.yy",},},
     {"id":{"name":"snd_absorb","path":"sounds/snd_absorb/snd_absorb.yy",},},
     {"id":{"name":"snd_cleave","path":"sounds/snd_cleave/snd_cleave.yy",},},
+    {"id":{"name":"snd_damage","path":"sounds/snd_damage/snd_damage.yy",},},
     {"id":{"name":"snd_orbcollect","path":"sounds/snd_orbcollect/snd_orbcollect.yy",},},
     {"id":{"name":"snd_orbget","path":"sounds/snd_orbget/snd_orbget.yy",},},
     {"id":{"name":"snd_orbspawn","path":"sounds/snd_orbspawn/snd_orbspawn.yy",},},
