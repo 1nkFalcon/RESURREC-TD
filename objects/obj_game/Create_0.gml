@@ -132,8 +132,9 @@ function energy_modify(_amount) {
 	return true;
 }
 
-function tower_type(_sprite,_object,_name,_description,_range=10) constructor {
+function tower_type(_sprite,_object,_name,_description,_icon,_range=10) constructor {
 	sprite = _sprite;
+	icon = _icon;
 	object = _object;
 	name = _name;
 	description = _description;
@@ -145,22 +146,26 @@ global.TowerTypes = [
 		spr_tower_a,
 		obj_tower_a,
 		"Generator",
-		"Generates energy from up to 10 nearby enemies."),
+		"Generates energy from up to 10 nearby enemies.",
+		spr_tower_a_icon),
 	new tower_type(
 		spr_tower_b,
 		obj_tower_b,
 		"Artillery",
-		"Shoots at up to 3 nearby enemies, dealing low damage."),
+		"Shoots at up to 3 nearby enemies, dealing low damage.",
+		spr_tower_b_icon),
 	new tower_type(
 		spr_tower_c,
 		obj_tower_c,
 		"Tar Spiller",
-		"Slows an area around a random enemy, slowing enemies."),
+		"Slows an area around a random enemy, slowing enemies.",
+		spr_tower_c_icon),
 	new tower_type(
 		spr_tower_d,
 		obj_tower_d,
 		"Mortar",
-		"Hits a random single enemy within range, dealing high damage on a long cooldown.")
+		"Hits a random single enemy within range, dealing high damage on a long cooldown.",
+		spr_tower_d_icon)
 ]
 
 global.TowerQueue = [];
@@ -325,4 +330,4 @@ wincard = -display_get_gui_height();
 
 gameEnd = false;
 
-audio_play_sound(mus_main,10,1);
+layer_set_visible("UILayer_1",true);

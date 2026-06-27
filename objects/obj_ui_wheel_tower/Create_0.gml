@@ -2,10 +2,10 @@
 event_inherited();
 
 optionsList = [
-	spr_tower_a,
-	spr_tower_b,
-	spr_tower_c,
-	spr_tower_d
+	spr_tower_a_icon,
+	spr_tower_b_icon,
+	spr_tower_c_icon,
+	spr_tower_d_icon
 ]
 
 options = 4;

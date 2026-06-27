@@ -1,5 +1,11 @@
 function get_block_tile(_x,_y) {
 	static blockList = [];
+	
+	if _x == -4 && _y == -4 {
+		blockList = [];
+		return;
+	}
+	
 	if !instance_exists(obj_block_base) return noone;
 	else if array_length(blockList) == 0 {
 		var _blockList = [];
@@ -18,6 +24,11 @@ function get_block_tile(_x,_y) {
 
 function get_grid_coords(_x,_y){
 	static tileList = [];
+	
+	if _x == -4 && _y == -4 {
+		tileList = [];
+		return;
+	}
 	
 	if array_length(tileList) == 0 {
 		var _tileList = [];
