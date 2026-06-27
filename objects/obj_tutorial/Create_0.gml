@@ -8,7 +8,8 @@ enum ContinueConditions {
 	Orbs,
 	OrbsPickup,
 	Spell,
-	Slowdown
+	Slowdown,
+	None
 }
 enum Foci {
 	Textbox,
@@ -167,22 +168,8 @@ phases = [
 		canPlaceTowers: false
 	},
 	{
-		text: "One more thing. You see the meter on the right? When that fills up, dr skelly dan's army gets stronger. Click on his wheel to the right to slow it down.",
-		continueCondition: ContinueConditions.Slowdown,
-		focus: Foci.Game,
-		startLayer: -1,
-		gainTowerPower: false,
-		gainSpellPower: false,
-		gainEvilPower: false,
-		gainEvilSpeed: true,
-		orbsDespawn: false,
-		towersShoot: false,
-		enemiesMove: false,
-		canPlaceTowers: false
-	},
-	{
-		text: "That's about it. I hope you're ready. Survive 10 minutes. Remember to juggle towers, spells, and making sure dan doesn't get too powerful!",
-		continueCondition: ContinueConditions.Click,
+		text: "That's about it. I hope you're ready. Survive 10 minutes. Remember to juggle towers, spells, and making sure dan doesn't get too powerful! (You can also press F11 to toggle fullscreen).",
+		continueCondition: ContinueConditions.None,
 		focus: Foci.Game,
 		startLayer: -1,
 		gainTowerPower: false,

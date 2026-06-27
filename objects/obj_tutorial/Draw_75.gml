@@ -51,6 +51,9 @@ switch _current.continueCondition {
 	case ContinueConditions.Slowdown:
 		_continueCondition = "PRESS LMB ON SKELLY DAN'S WHEEL TO SLOW IT DOWN"
 		break;
+	case ContinueConditions.None:
+		_continueCondition = "TO END TUTORIAL (AND SKIP ON FUTURE RUNS), PRESS F2"
+		break;
 }
 
 draw_text_ext(textboxx1 + 16, textboxy1 + 16, string_copy(_current.text,0,textProgress) + "\n[" + _continueCondition + "]",16,textboxWidth - 32);

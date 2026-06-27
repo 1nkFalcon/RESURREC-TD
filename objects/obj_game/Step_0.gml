@@ -114,6 +114,10 @@ highlightedBlocks = _highlightedBlocks;
 var _mouseRelativex = global.guiMousex / display_get_gui_width();
 var _mouseRelativey = global.guiMousey / display_get_gui_height();
 
+if global.interactionLayer == InteractionLayers.Tutorial {
+	_mouseRelativex = 1;
+}
+
 var _cameraWidth = camera_get_view_width(view_camera[0])
 var _cameraHeight = camera_get_view_height(view_camera[0])
 
@@ -131,7 +135,7 @@ if _mouseRelativex >= enemyMouseBuffer {
 
 var _targetCameray = _mouseRelativey * (room_height - _cameraHeight);
 
-if global.interactionLayer == InteractionLayers.Game
+if global.interactionLayer == InteractionLayers.Game || global.interactionLayer == InteractionLayers.Tutorial
 	camera_set_view_pos(view_camera[0],
 		_camerax+(_targetCamerax-_camerax)/8,
 		_cameray+(_targetCameray-_cameray)/8);
