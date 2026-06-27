@@ -31,7 +31,7 @@ Rv += (_targetRv - Rv) / _decceleration;
 
 image_angle += Rv;
 
-if obj_helper.gainTowerPower {
+if obj_controller.gainTowerPower {
 	progress += sqrt(abs(Rv));
 }
 

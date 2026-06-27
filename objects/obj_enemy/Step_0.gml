@@ -52,7 +52,7 @@ if hp <= 0 {
 	instance_destroy();
 }
 
-var _stopped = !obj_helper.enemiesMove
+var _stopped = !obj_controller.enemiesMove
 if _stopped && !stopped {
 	oldSpeed = path_speed;
 	path_speed = 0;

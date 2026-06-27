@@ -1,6 +1,6 @@
 event_inherited();
 
-maxHp *= 5;
+maxHp *= 10;
 
 image_xscale = 3;
 image_yscale = 3;

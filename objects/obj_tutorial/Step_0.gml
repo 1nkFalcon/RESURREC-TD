@@ -147,14 +147,14 @@ if _continue {
 	}
 }
 
-obj_helper.gainTowerPower = _current.gainTowerPower
-obj_helper.gainSpellPower = _current.gainSpellPower
-obj_helper.gainEvilPower = _current.gainEvilPower
-obj_helper.gainEvilSpeed = _current.gainEvilSpeed
-obj_helper.orbsDespawn = _current.orbsDespawn
-obj_helper.towersShoot = _current.towersShoot
-obj_helper.enemiesMove = _current.enemiesMove
-obj_helper.canPlaceTowers = _current.canPlaceTowers
+obj_controller.gainTowerPower = _current.gainTowerPower
+obj_controller.gainSpellPower = _current.gainSpellPower
+obj_controller.gainEvilPower = _current.gainEvilPower
+obj_controller.gainEvilSpeed = _current.gainEvilSpeed
+obj_controller.orbsDespawn = _current.orbsDespawn
+obj_controller.towersShoot = _current.towersShoot
+obj_controller.enemiesMove = _current.enemiesMove
+obj_controller.canPlaceTowers = _current.canPlaceTowers
 
 focusx += (_targetFocusx - focusx) / 16
 focusy += (_targetFocusy - focusy) / 16

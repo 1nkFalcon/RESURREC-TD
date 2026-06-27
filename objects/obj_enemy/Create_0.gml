@@ -1,5 +1,5 @@
-maxHp = 2;
-hp = 2;
+maxHp = 6;
+hp = 6;
 
 path_start(pth_enemy,0.5,path_action_stop,true);
 

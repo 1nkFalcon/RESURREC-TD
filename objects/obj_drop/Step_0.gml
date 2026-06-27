@@ -15,13 +15,13 @@ if !collected {
 	direction = point_direction(x,y,obj_ui_bar_spell.x,obj_ui_bar_spell.y)
 	speed += 0.2;
 	if point_distance(x,y,obj_ui_bar_spell.x,obj_ui_bar_spell.y) <= speed {
-		obj_game.spellProgress += 0.02;
+		obj_game.spellProgress += 0.05;
 		audio_play_sound(snd_orbcollect,0,false,,,PITCH);
 		instance_destroy();
 	}
 	image_alpha = 1;
 }
 
-if obj_helper.orbsDespawn {
+if obj_controller.orbsDespawn {
 	lifespan--;
 }

@@ -18,6 +18,8 @@ basicCooldown = 0;
 tankCooldown = 1;
 swarmerCooldown = 1;
 
+bossCooldown = 7200;
+
 spawnBoost = 0;
 
 enemySpeed = 1;

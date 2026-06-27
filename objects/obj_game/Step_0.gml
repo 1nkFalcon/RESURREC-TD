@@ -55,7 +55,13 @@ if global.interactionLayer == InteractionLayers.Game && mouse_x < room_width - e
 		array_push(_placementBlocks,get_block_tile(_mouseTilex+1,_mouseTiley))
 		array_push(_placementBlocks,get_block_tile(_mouseTilex,_mouseTiley-1))
 		
-		for (var _i = 0; _i < 4; _i++) {
+		for (var _i = 0; _i < array_length(_placementBlocks); _i++) {
+			if !instance_exists(_placementBlocks[_i]) {
+				_placeable = false;
+				array_delete(_placementBlocks,_i,1);
+				_i--;
+				return;
+			}
 			_placeable = _placeable && _placementBlocks[_i].placeable;
 			_placeable = _placeable && (_placementBlocks[_i].tilez == _placementElevation);
 			_placeable = _placeable && !instance_exists(_placementBlocks[_i].attachedTower);
@@ -78,8 +84,8 @@ for (var _i = 0; _i < array_length(highlightedBlocks); _i++) {
 	}
 }
 
-var _placeTower = mouse_check_button_pressed(mb_left) && _hasTower && obj_helper.canPlaceTowers && _placeable;
-var _placeSpell = mouse_check_button_pressed(mb_right) && _hasSpell && obj_helper.canPlaceTowers;
+var _placeTower = mouse_check_button_pressed(mb_left) && _hasTower && obj_controller.canPlaceTowers && _placeable;
+var _placeSpell = mouse_check_button_pressed(mb_right) && _hasSpell && obj_controller.canPlaceTowers;
 
 if instance_exists(_mouseTileBlock) && global.interactionLayer == InteractionLayers.Game && !_clickWheel && (_placeTower || _placeSpell) {
 	if !instance_exists(_mouseTileBlock.attachedTower) {
@@ -130,9 +136,9 @@ if global.interactionLayer == InteractionLayers.Game
 		_camerax+(_targetCamerax-_camerax)/8,
 		_cameray+(_targetCameray-_cameray)/8);
 
-playerEnergyMax = 50 * (1 + sqrt(instance_number(obj_tower_a)))
+playerEnergyMax = 100 * (1 + sqrt(instance_number(obj_tower_a)))
 
-if obj_helper.gainSpellPower {
+if obj_controller.gainSpellPower {
 	spellProgress += 1/(60*30)
 }
 

@@ -64,7 +64,7 @@ with obj_decal {
 	event_user(0)
 }
 
-instance_create_depth(0,0,0,obj_helper);
+instance_create_depth(0,0,0,obj_controller);
 instance_create_depth(0,0,0,obj_tutorial);
 
 var _pathCount = path_get_number(pth_enemy);

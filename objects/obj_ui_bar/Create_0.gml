@@ -6,3 +6,5 @@ enum BarLayouts {
 layout = BarLayouts.horizontal;
 
 barProgress = 0;
+
+barBuffer = 8;

@@ -5,7 +5,7 @@ if cooldown <= 0 {
 	var _spellx = tilex;
 	var _spelly = tiley;
 	var _spellRange = range;
-	var _spellDamage = 0.2;
+	var _spellDamage = 0.5;
 
 	with obj_enemy {
 		var _xdiff = tilex - _spellx;

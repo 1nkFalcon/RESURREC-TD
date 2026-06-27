@@ -4,7 +4,7 @@
   "bboxMode":0,
   "bbox_bottom":56,
   "bbox_left":5,
-  "bbox_right":55,
+  "bbox_right":119,
   "bbox_top":3,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -23,7 +23,7 @@
   ],
   "name":"spr_ui_spell",
   "nineSlice":null,
-  "origin":4,
+  "origin":9,
   "parent":{
     "name":"Textures",
     "path":"folders/UI/Textures.yy",
@@ -75,7 +75,7 @@
     ],
     "visibleRange":null,
     "volume":1.0,
-    "xorigin":32,
+    "xorigin":91,
     "yorigin":32,
   },
   "swatchColours":null,
@@ -86,5 +86,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":64,
+  "width":128,
 }
