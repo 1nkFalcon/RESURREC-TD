@@ -159,7 +159,7 @@ global.TowerTypes = [
 	new tower_type(
 		spr_tower_d,
 		obj_tower_d,
-		"Tesla",
+		"Mortar",
 		"Hits a random single enemy within range, dealing high damage on a long cooldown.")
 ]
 
