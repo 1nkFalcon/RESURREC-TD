@@ -163,7 +163,9 @@ if playerLives <= 0 || gameTime >= 6000 {
 	obj_controller.towersShoot = false;
 	
 	if playerLives <= 0 {
-		deathcard += (display_get_gui_height()/2 - endCard) / 16
+		deathcard += (display_get_gui_height()/2 - deathcard) / 16
+	} else {
+		wincard += (display_get_gui_height()/2 - wincard) / 16
 	}
 }
 
