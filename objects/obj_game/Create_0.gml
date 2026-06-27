@@ -325,8 +325,8 @@ part_type_life(global.ParticleTypeRuin, 60, 180);
 step = 0;
 gameTime = 0;
 
-colorFootprintGood = 0xA4A1FF;
-colorFootprintBad = 0x2A29FF;
+colorFootprintGood = 0x94ff8f;
+colorFootprintBad = 0xff7a75;
 colorRangeGood = 0xA1FFC0;
 colorRangeBad = 0xFFA1A1;
 
