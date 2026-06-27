@@ -1,5 +1,21 @@
-if !instance_exists(target) instance_destroy();
-else {
+if !instance_exists(target) {
+	if targetx == -1 && targety == -1 {
+		destroyed = true;
+		instance_destroy();
+	} else {
+		var _newTarget = instance_nearest(targetx,targety,obj_enemy);
+		if point_distance(targetx,targety,_newTarget.x,_newTarget.y) < 64 {
+			target = _newTarget
+		} else {
+			destroyed = true;
+			instance_destroy();
+		}
+	}
+}
+
+if !destroyed {
+	targetx = target.x;
+	targety = target.y;
 	if animationProgress < 60 {
 		y -= 20;
 		image_angle = 90;
