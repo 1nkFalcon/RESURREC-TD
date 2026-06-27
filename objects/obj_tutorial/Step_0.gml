@@ -126,6 +126,11 @@ switch _current.continueCondition {
 		break;
 }
 
+if keyboard_check_pressed(vk_f2) {
+	phase = array_length(phases);
+	_continue = true;
+}
+
 if _continue {
 	phase ++;
 	holdProgress = -infinity;
@@ -137,6 +142,7 @@ if _continue {
 		}
 	} else {
 		_current = endPhase;
+		if global.interactionLayer == InteractionLayers.Tutorial global.interactionLayer = InteractionLayers.Game;
 		instance_destroy();
 	}
 }

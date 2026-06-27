@@ -166,6 +166,7 @@ global.TowerTypes = [
 global.TowerQueue = [];
 
 towerProgress = 0;
+towerCount = 0;
 
 function add_tower(_num) {
 	array_push(global.TowerQueue,variable_clone(global.TowerTypes[_num]))

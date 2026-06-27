@@ -11,6 +11,7 @@ var _mouseTileBlock = noone;
 //	sprite_index = spr_block_base
 //}
 
+var _placementBlocks = [];
 var _highlightedBlocks = [];
 
 var _placeable = false;
@@ -26,11 +27,16 @@ if global.interactionLayer == InteractionLayers.Game && mouse_x < room_width - e
 		
 		var _ghostBlock = _hasTower ? global.TowerQueue[0].sprite : -1;
 		var _ghostSpell = _hasSpell ? global.SpellQueue[0].sprite : -1;
+		
+		var _placementTiles;
+		var _placementElevation;
+		
 		with _coords[2] {
 			_mouseTilex = tilex;
-			_mouseTiley = tiley;
+			_mouseTiley = tiley-1;
 			_mouseTileBlock = id;
 			_placeable = placeable;
+			array_push(_placementBlocks,id);
 			array_push(_highlightedBlocks,id);
 			if _hasTower {
 				with instance_create_depth(x,y,depth-1,obj_tower_ghost) {
@@ -42,6 +48,17 @@ if global.interactionLayer == InteractionLayers.Game && mouse_x < room_width - e
 					sprite_index = _ghostSpell;
 				}
 			}
+			_placementElevation = tilez;
+		}
+		
+		array_push(_placementBlocks,get_block_tile(_mouseTilex-1,_mouseTiley))
+		array_push(_placementBlocks,get_block_tile(_mouseTilex+1,_mouseTiley))
+		array_push(_placementBlocks,get_block_tile(_mouseTilex,_mouseTiley-1))
+		
+		for (var _i = 0; _i < 4; _i++) {
+			_placeable = _placeable && _placementBlocks[_i].placeable;
+			_placeable = _placeable && (_placementBlocks[_i].tilez == _placementElevation);
+			_placeable = _placeable && !instance_exists(_placementBlocks[_i].attachedTower);
 		}
 	}
 
@@ -49,6 +66,9 @@ if global.interactionLayer == InteractionLayers.Game && mouse_x < room_width - e
 
 	for (var _i = 0; _i < array_length(_highlightedBlocks); _i++) {
 		_highlightedBlocks[_i].image_blend = _placeable ? c_green : c_red;
+	}
+	for (var _i = 0; _i < array_length(_placementBlocks); _i++) {
+		_placementBlocks[_i].image_blend = _placeable ? c_blue : make_color_hsv(0,255,120);
 	}
 }
 
@@ -66,14 +86,17 @@ if instance_exists(_mouseTileBlock) && global.interactionLayer == InteractionLay
 		var _type = _placeTower
 		with instance_create_depth(0,0,0,_type ? global.TowerQueue[0].object : global.SpellQueue[0].object) {
 			tilex = _mouseTilex;
-			tiley = _mouseTiley;
+			tiley = _mouseTiley + (_type ? 0 : 1);
 			event_user(0);
 			if _type {
-				_mouseTileBlock.attachedTower = id;
+				for (var _i = 0; _i < 4; _i++) {
+					_placementBlocks[_i].attachedTower = id;
+				}
 			}
 		}
 		if _type == 1 {
 			array_shift(global.TowerQueue)
+			audio_play_sound(snd_place,1,false,,,PITCH);
 		} else {
 			array_shift(global.SpellQueue)
 		}
