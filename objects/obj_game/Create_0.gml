@@ -67,49 +67,51 @@ with obj_decal {
 instance_create_depth(0,0,0,obj_controller);
 instance_create_depth(0,0,0,obj_tutorial);
 
-var _pathCount = path_get_number(pth_enemy);
+if !variable_global_exists("Setup") {
+	var _pathCount = path_get_number(pth_enemy);
 
-var _lay_id = layer_get_id("Tiles_Elevation");
-var _map_id = layer_tilemap_get_id(_lay_id);
+	var _lay_id = layer_get_id("Tiles_Elevation");
+	var _map_id = layer_tilemap_get_id(_lay_id);
 
-var _pathLength = path_get_length(pth_enemy)
+	var _pathLength = path_get_length(pth_enemy)
 
-pathElevationChanges = [];
-var _lastElevation = -1;
+	global.PathElevationChanges = [];
+	var _lastElevation = -1;
 
-for (var _i = 0; _i < _pathLength; _i += 4;) {
-	var _progress = _i/_pathLength
-	var _x = path_get_x(pth_enemy,_progress);
-	var _y = path_get_y(pth_enemy,_progress);
-	var _currentElevation = grid_elevation_get_point(_x,_y);
-	if _lastElevation != _currentElevation {
-		array_push(pathElevationChanges,[_progress,_currentElevation]);
-	}
-	_lastElevation = _currentElevation;
-}
-
-for (var _i = 0; _i < _pathCount; _i++) {
-	var _x = path_get_point_x(pth_enemy,_i)
-	var _y = path_get_point_y(pth_enemy,_i)
-	_y -= grid_elevation_get_point(clamp(_x,0,room_width),clamp(_y,0,room_height));
-	var _spd = path_get_point_speed(pth_enemy,_i)
-	path_change_point(pth_enemy,_i,_x,_y,_spd)
-}
-
-pathDepthChanges = [];
-var _lastDepth = -1;
-
-for (var _i = 0; _i < _pathLength; _i += 4;) {
-	var _progress = _i/_pathLength
-	var _x = path_get_x(pth_enemy,_progress);
-	var _y = path_get_y(pth_enemy,_progress);
-	var _gridPos = get_grid_coords(_x,_y+8)
-	if instance_exists(_gridPos[2]) {
-		var _currentDepth = _gridPos[2].depth-2;
-		if _lastDepth != _currentDepth {
-			array_push(pathDepthChanges,[_progress,_currentDepth]);
+	for (var _i = 0; _i < _pathLength; _i += 4;) {
+		var _progress = _i/_pathLength
+		var _x = path_get_x(pth_enemy,_progress);
+		var _y = path_get_y(pth_enemy,_progress);
+		var _currentElevation = grid_elevation_get_point(_x,_y);
+		if _lastElevation != _currentElevation {
+			array_push(global.PathElevationChanges,[_progress,_currentElevation]);
 		}
-		_lastDepth = _currentDepth;
+		_lastElevation = _currentElevation;
+	}
+
+	for (var _i = 0; _i < _pathCount; _i++) {
+		var _x = path_get_point_x(pth_enemy,_i)
+		var _y = path_get_point_y(pth_enemy,_i)
+		_y -= grid_elevation_get_point(clamp(_x,0,room_width),clamp(_y,0,room_height));
+		var _spd = path_get_point_speed(pth_enemy,_i)
+		path_change_point(pth_enemy,_i,_x,_y,_spd)
+	}
+
+	global.PathDepthChanges = [];
+	var _lastDepth = -1;
+
+	for (var _i = 0; _i < _pathLength; _i += 4;) {
+		var _progress = _i/_pathLength
+		var _x = path_get_x(pth_enemy,_progress);
+		var _y = path_get_y(pth_enemy,_progress);
+		var _gridPos = get_grid_coords(_x,_y+8)
+		if instance_exists(_gridPos[2]) {
+			var _currentDepth = _gridPos[2].depth-2;
+			if _lastDepth != _currentDepth {
+				array_push(global.PathDepthChanges,[_progress,_currentDepth]);
+			}
+			_lastDepth = _currentDepth;
+		}
 	}
 }
 
@@ -331,3 +333,5 @@ wincard = -display_get_gui_height();
 gameEnd = false;
 
 layer_set_visible("UILayer_1",true);
+
+global.Setup = true;

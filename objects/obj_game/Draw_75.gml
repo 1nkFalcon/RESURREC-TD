@@ -9,4 +9,4 @@ if gameEnd {
 }
 
 draw_sprite(spr_deathcard,0,_guiWidth/2,deathcard);
-draw_sprite(spr_deathcard,0,_guiWidth/2,wincard);
+draw_sprite(spr_wincard,0,_guiWidth/2,wincard);

@@ -1,16 +1,16 @@
 anchorx = x;
 anchory = y - 16;
 
-if array_length(obj_game.pathElevationChanges) > elevationIndex {
-	if obj_game.pathElevationChanges[elevationIndex][0] <= path_position {
-		elevation = obj_game.pathElevationChanges[elevationIndex][1];
+if array_length(global.PathElevationChanges) > elevationIndex {
+	if global.PathElevationChanges[elevationIndex][0] <= path_position {
+		elevation = global.PathElevationChanges[elevationIndex][1];
 		elevationIndex++;
 	}
 }
 
-if array_length(obj_game.pathDepthChanges) > depthIndex {
-	if obj_game.pathDepthChanges[depthIndex][0] <= path_position {
-		depth = obj_game.pathDepthChanges[depthIndex][1];
+if array_length(global.PathDepthChanges) > depthIndex {
+	if global.PathDepthChanges[depthIndex][0] <= path_position {
+		depth = global.PathDepthChanges[depthIndex][1];
 		depthIndex++;
 	}
 }
