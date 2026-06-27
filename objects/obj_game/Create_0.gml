@@ -325,6 +325,11 @@ part_type_life(global.ParticleTypeRuin, 60, 180);
 step = 0;
 gameTime = 0;
 
+colorFootprintGood = 0xA4A1FF;
+colorFootprintBad = 0x2A29FF;
+colorRangeGood = 0xA1FFC0;
+colorRangeBad = 0xFFA1A1;
+
 playerLives = 100;
 
 deathcard = -display_get_gui_height();

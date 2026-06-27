@@ -71,10 +71,10 @@ if global.interactionLayer == InteractionLayers.Game && mouse_x < room_width - e
 	_highlightedBlocks = array_union(_highlightedBlocks,find_tiles_radius(_mouseTilex,_mouseTiley,10))
 
 	for (var _i = 0; _i < array_length(_highlightedBlocks); _i++) {
-		_highlightedBlocks[_i].image_blend = _placeable ? c_green : c_red;
+		_highlightedBlocks[_i].image_blend = _placeable ? colorRangeGood : colorRangeBad;
 	}
 	for (var _i = 0; _i < array_length(_placementBlocks); _i++) {
-		_placementBlocks[_i].image_blend = _placeable ? c_blue : make_color_hsv(0,255,120);
+		_placementBlocks[_i].image_blend = _placeable ? colorFootprintGood : colorFootprintBad;
 	}
 }
 

@@ -17,7 +17,7 @@ attackFunction = function() {
 		}
 		for (var _i = 0; _i < array_length(_holeTiles); _i++) {
 			var _tile = _holeTiles[_i];
-			if _tile.tileType == 2 {
+			if _tile.tileType == 1 {
 				with instance_create_depth(0,0,0,obj_hole) {
 					x = _tile.x;
 					y = _tile.y;
