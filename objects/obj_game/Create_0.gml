@@ -320,4 +320,9 @@ gameTime = 0;
 
 playerLives = 100;
 
+deathcard = -display_get_gui_height();
+wincard = -display_get_gui_height();
+
+gameEnd = false;
+
 audio_play_sound(mus_main,10,1);

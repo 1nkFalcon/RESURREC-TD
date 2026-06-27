@@ -146,4 +146,21 @@ if !instance_exists(obj_tutorial) {
 	gameTime += 1/60;
 }
 
+if playerLives <= 0 || gameTime >= 6000 {
+	gameEnd = true;
+	
+	obj_controller.canPlaceTowers = false;
+	obj_controller.enemiesMove = false;
+	obj_controller.gainEvilPower = false;
+	obj_controller.gainEvilSpeed = false;
+	obj_controller.gainSpellPower = false;
+	obj_controller.gainTowerPower = false;
+	obj_controller.orbsDespawn = false;
+	obj_controller.towersShoot = false;
+	
+	if playerLives <= 0 {
+		deathcard += (display_get_gui_height()/2 - endCard) / 16
+	}
+}
+
 step++;

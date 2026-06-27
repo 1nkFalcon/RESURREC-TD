@@ -7,7 +7,7 @@ damageRadius = 4;
 
 attackFunction = function() {
 	if array_length(enemiesInRange) <= 0 return;
-	if obj_game.energy_modify(-3) {
+	if obj_game.energy_modify((boostDuration > 0) ? -6 : -3) {
 		image_blend = c_white;
 		var _target = random_choice(enemiesInRange);
 		with instance_create_depth(anchorx,anchory,depth,obj_spear) {
