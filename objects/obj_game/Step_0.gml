@@ -150,7 +150,7 @@ if !instance_exists(obj_tutorial) {
 	gameTime += 1/60;
 }
 
-if playerLives <= 0 || gameTime >= 6000 {
+if playerLives <= 0 || gameTime >= 600 {
 	gameEnd = true;
 	
 	obj_controller.canPlaceTowers = false;
