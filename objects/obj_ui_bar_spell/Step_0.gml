@@ -1,3 +1,3 @@
 event_inherited();
 
-barProgress = obj_ex.spellProgress;
+barProgress = obj_game.spellProgress;

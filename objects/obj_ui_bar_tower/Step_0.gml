@@ -1,3 +1,3 @@
 event_inherited();
 
-barProgress = obj_ex.towerProgress;
+barProgress = obj_game.towerProgress;

@@ -25,14 +25,14 @@
   "nineSlice":{
     "$GMNineSliceData":"",
     "bottom":7,
-    "enabled":false,
+    "enabled":true,
     "guideColour":[4294902015,4294902015,4294902015,4294902015,],
     "highlightColour":1728023040,
     "highlightStyle":0,
-    "left":4,
+    "left":7,
     "resourceType":"GMNineSliceData",
     "resourceVersion":"2.0",
-    "right":4,
+    "right":6,
     "tileMode":[
       0,
       0,

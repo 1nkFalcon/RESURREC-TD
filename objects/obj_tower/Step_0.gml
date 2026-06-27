@@ -25,9 +25,11 @@ if cooldown <= 0 {
 	
 	attackFunction();
 	
-	cooldown = maxCooldown;
+	cooldown = maxCooldown + irandom_range(-15,15);
 }
 
-cooldown -= 1 + 3 * boostDuration;
-boostDuration -= 1/300;
-boostDuration = max(0,boostDuration);
+if obj_helper.towersShoot {
+	cooldown -= 1 + 3 * boostDuration;
+	boostDuration -= 1/300;
+	boostDuration = max(0,boostDuration);
+}

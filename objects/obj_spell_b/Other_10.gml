@@ -11,3 +11,5 @@ for (var _i = 0; _i < array_length(_holeTiles); _i++) {
 		depth = _tile.depth - 1;
 	}
 }
+
+audio_play_sound(snd_spell_b,0,false,,,PITCH);

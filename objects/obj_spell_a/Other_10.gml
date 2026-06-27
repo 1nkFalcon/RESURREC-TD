@@ -11,4 +11,6 @@ for (var _i = 0; _i < array_length(_holeTiles); _i++) {
 	}
 }
 
+audio_play_sound(snd_spell_a,0,false,,,PITCH);
+
 instance_destroy();

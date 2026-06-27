@@ -7,11 +7,12 @@ damageRadius = 4;
 
 attackFunction = function() {
 	if array_length(enemiesInRange) <= 0 return;
-	if obj_ex.energy_modify(-5) {
+	if obj_game.energy_modify(-2) {
 		image_blend = c_white;
 		var _holeTiles = [];
 		var _radius = damageRadius;
-		with enemiesInRange[0] {
+		var _selection = irandom(array_length(enemiesInRange)-1)
+		with enemiesInRange[_selection] {
 			_holeTiles = find_tiles_radius(round(tilex),round(tiley),_radius);
 		}
 		for (var _i = 0; _i < array_length(_holeTiles); _i++) {
@@ -22,6 +23,7 @@ attackFunction = function() {
 				depth = _tile.depth - 1;
 			}
 		}
+		audio_play_sound(snd_tower_c,0,false,,,PITCH);
 	} else {
 		image_blend = c_gray;
 	}

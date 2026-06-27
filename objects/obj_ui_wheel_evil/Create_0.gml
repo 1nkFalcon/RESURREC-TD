@@ -4,7 +4,7 @@ event_inherited();
 optionsList = [
 	spr_evil_basic,
 	spr_evil_tank,
-	spr_evil_summoner,
+	spr_evil_swarmer,
 	spr_evil_hp,
 	spr_evil_speed,
 	spr_evil_wave
@@ -24,7 +24,7 @@ finishAction = function(_roll) {
 				tankLevel ++;
 				break;
 			case 2:
-				summonerLevel ++;
+				swarmerLevel ++;
 				break;
 			case 3:
 				healthLevel ++;
@@ -38,5 +38,8 @@ finishAction = function(_roll) {
 		}
 	}
 }
+
+spinSound = snd_spin3;
+winSound = snd_win3;
 
 event_user(0);

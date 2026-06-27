@@ -55,3 +55,11 @@ function grid_sprites(_baseSprite,_elevation){
 	
 	return _spr;
 }
+
+function draw_text_box(_x,_y,_text,_worldcoords=false) {
+	if _useworld {
+		var _coords = get_gui_coords(_x,_y)
+		_x = _coords[0];
+		_y = _coords[1];
+	}
+}

@@ -19,9 +19,25 @@ if spinning == SpinPhases.Spinup {
 			sprite_index = _spr;
 		}
 		finishAction(roll);
+		audio_play_sound(winSound,1,0)
 	}
 } else {
 	Rv = (1 - Rv) / 16
+}
+
+while spins > 2 {
+	var _roll = roll_value();
+	finishAction(_roll);
+	spins--;
+}
+
+if spinning != SpinPhases.Idle {
+	if soundCooldown <= 0 {
+		audio_play_sound(spinSound,0,0,,,power(SEMITONE,[0,4,7][spinNote]))
+		soundCooldown += 4;
+	}
+	spinNote = (spinNote + 1) % 3
+	soundCooldown -= 1;
 }
 
 image_angle -= Rv;

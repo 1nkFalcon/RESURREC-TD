@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
 
-while (obj_ex.towerProgress >= 1) {
-	obj_ex.towerProgress --;
+while (obj_game.towerProgress >= 1) {
+	obj_game.towerProgress --;
 	spins ++;
 }

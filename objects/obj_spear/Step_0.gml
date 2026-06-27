@@ -15,6 +15,7 @@ else {
 	if animationProgress >= 120 {
 		target.hp -= 10;
 		part_particles_create(global.ParticleSystem,x,y,global.ParticleTypeExplosion, 100);
+		audio_play_sound(snd_tower_d_b,0,false,,,PITCH);
 		instance_destroy();
 	}
 

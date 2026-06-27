@@ -3,6 +3,9 @@
   "%Name":"RoomUI",
   "children":[
     {"$GMRUILayer":"v1","%Name":"UILayer_1","alignItems":1,"children":[
+        {"$GMRFlexPanel":"","%Name":"FlexPanel_11","alignItems":2,"children":[
+            {"$GMRInstance":"v4","%Name":"inst_1C2FE3CB","colour":4294967295,"flexProperties":{"$InstanceFlexProps":"v1","anchor":0,"resourceType":"InstanceFlexProps",},"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1C2FE3CB","objectId":{"name":"obj_ui_timer","path":"objects/obj_ui_timer/obj_ui_timer.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":243.0,"y":27.0,},
+          ],"flexDirection":1,"height":{"unit":3,"value":32.0,},"justifyContent":1,"name":"FlexPanel_11","nodeColour":4294073928,"positionRight":{"unit":1,"value":-1.0,},"positionTop":{"unit":1,"value":0.0,},"positionType":2,"resourceType":"GMRFlexPanel","resourceVersion":"2.0","width":{"unit":3,"value":128.0,},},
         {"$GMRFlexPanel":"","%Name":"FlexPanel_Evil","alignItems":2,"children":[
             {"$GMRFlexPanel":"","%Name":"FlexPanel_10","alignItems":2,"children":[
                 {"$GMRInstance":"v4","%Name":"inst_3CC805AD","colour":4294967295,"flexProperties":{"$InstanceFlexProps":"v1","anchor":0,"resourceType":"InstanceFlexProps",},"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_3CC805AD","objectId":{"name":"obj_ui_wheel_evil","path":"objects/obj_ui_wheel_evil/obj_ui_wheel_evil.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":64.0,"y":64.0,},

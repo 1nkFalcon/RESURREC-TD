@@ -34,9 +34,15 @@ function roll_value() {
 }
 
 spins = 0;
+
 enum SpinPhases {
 	Idle,
 	Spinup,
 	Spindown
 }
 spinning = SpinPhases.Idle;
+
+soundCooldown = 0;
+spinNote = 0;
+spinSound = snd_spin1;
+winSound = snd_win1;

@@ -1,3 +1,3 @@
 event_inherited();
 
-barProgress = obj_ex.playerEnergy / obj_ex.playerEnergyMax;
+barProgress = obj_game.playerEnergy / obj_game.playerEnergyMax;

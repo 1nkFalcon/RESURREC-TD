@@ -13,7 +13,7 @@ options = 4;
 forceQueue = [0,1]
 
 finishAction = function(_roll) {
-	obj_ex.add_tower(_roll)
+	obj_game.add_tower(_roll)
 }
 
 event_user(0);

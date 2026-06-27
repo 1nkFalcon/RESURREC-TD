@@ -22,7 +22,16 @@ anchory = y - 16;
 
 slowed = false;
 
+vulnerableDuration = 0;
+vulnerable = false;
+
 damageModifier = 1;
+
+dropsOrb = true;
+generatesPower = true;
+
+stopped = false;
+oldSpeed = 0;
 
 function take_damage(_dmg) {
 	hp -= _dmg * damageModifier;
