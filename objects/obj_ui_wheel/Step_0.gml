@@ -9,6 +9,7 @@ if spinning == SpinPhases.Spinup {
 	if Rv >= 90 {
 		spinning = SpinPhases.Spindown
 		image_angle = - roll * 360 / options - 40;
+		Rv = 90;
 	}
 } else if spinning == SpinPhases.Spindown {
 	Rv -= 0.5;
