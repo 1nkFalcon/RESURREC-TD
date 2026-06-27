@@ -61,7 +61,7 @@ for (var _i = 0; _i < array_length(highlightedBlocks); _i++) {
 var _placeTower = mouse_check_button_pressed(mb_left) && _hasTower && obj_helper.canPlaceTowers && _placeable;
 var _placeSpell = mouse_check_button_pressed(mb_right) && _hasSpell && obj_helper.canPlaceTowers;
 
-if global.interactionLayer == InteractionLayers.Game && !_clickWheel && (_placeTower || _placeSpell) {
+if instance_exists(_mouseTileBlock) && global.interactionLayer == InteractionLayers.Game && !_clickWheel && (_placeTower || _placeSpell) {
 	if !instance_exists(_mouseTileBlock.attachedTower) {
 		var _type = _placeTower
 		with instance_create_depth(0,0,0,_type ? global.TowerQueue[0].object : global.SpellQueue[0].object) {

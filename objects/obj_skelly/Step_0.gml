@@ -16,7 +16,7 @@ while basicCooldown <= 0 {
 	basicCooldown += 600;
 }
 while tankCooldown <= 0 {
-	spawn_enemies(obj_enemy_a,2,32);
+	spawn_enemies(obj_enemy_b,2,32);
 	tankCooldown += 1200;
 }
 while swarmerCooldown <= 0 {
