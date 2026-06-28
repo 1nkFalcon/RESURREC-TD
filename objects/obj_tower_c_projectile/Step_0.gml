@@ -6,6 +6,8 @@ x = lerp(startx,endx,1-lifespan);
 y = lerp(starty,endy,1-lifespan) - 64 * curve(1-lifespan);
 depth = lerp(startDepth,endDepth,1-lifespan) - 16;
 
+part_particles_create(global.ParticleSystem,x,y,global.ParticleTypeFire, 2);
+
 if lifespan == 0 {
 	var _radius = 4;
 	

@@ -146,7 +146,7 @@ if obj_controller.gainSpellPower {
 	spellProgress += 1/(60*30)
 }
 
-if !instance_exists(obj_tutorial) {
+if !instance_exists(obj_tutorial) && !gameEnd {
 	gameTime += 1/60;
 }
 

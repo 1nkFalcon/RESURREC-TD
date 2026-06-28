@@ -42,7 +42,7 @@ phases = [
 		canPlaceTowers: false
 	},
 	{
-		text: "We have to build up our defenses. Click the wheel at the top to spin it.",
+		text: "We have to build up our defenses. Click the wheel at the bottom to spin it.",
 		continueCondition: ContinueConditions.OpenWheel,
 		focus: Foci.Wheel,
 		startLayer: InteractionLayers.Game,
