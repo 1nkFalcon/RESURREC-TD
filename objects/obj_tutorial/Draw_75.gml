@@ -27,7 +27,7 @@ switch _current.continueCondition {
 		_continueCondition = string("CLICK AND HOLD LMB FOR {0} SECONDS TO CONTINUE",(300-holdProgress)/60)
 		break;
 	case ContinueConditions.OpenWheel:
-		_continueCondition = "CLICK THE WHEEL AT THE TOP"
+		_continueCondition = "CLICK THE WHEEL AT THE BOTTOM"
 		break;
 	case ContinueConditions.GetTowers:
 		_continueCondition = "GET SOME TOWERS BY SPINNING THE WHEEL"
