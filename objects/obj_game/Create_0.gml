@@ -196,7 +196,7 @@ global.SpellTypes = [
 	new spell_type(
 		spr_spell_b,
 		obj_spell_b,
-		"Fracture",
+		"Assail",
 		"Deals damage in an area for a short duration."),
 	new spell_type(
 		spr_spell_c,

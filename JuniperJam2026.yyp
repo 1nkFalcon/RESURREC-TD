@@ -156,6 +156,7 @@
     {"id":{"name":"spr_deathcard","path":"sprites/spr_deathcard/spr_deathcard.yy",},},
     {"id":{"name":"spr_decal_a","path":"sprites/spr_decal_a/spr_decal_a.yy",},},
     {"id":{"name":"spr_decal_castle","path":"sprites/spr_decal_castle/spr_decal_castle.yy",},},
+    {"id":{"name":"spr_decal_orb","path":"sprites/spr_decal_orb/spr_decal_orb.yy",},},
     {"id":{"name":"spr_drop","path":"sprites/spr_drop/spr_drop.yy",},},
     {"id":{"name":"spr_enemy_b","path":"sprites/spr_enemy_b/spr_enemy_b.yy",},},
     {"id":{"name":"spr_enemy_c","path":"sprites/spr_enemy_c/spr_enemy_c.yy",},},
