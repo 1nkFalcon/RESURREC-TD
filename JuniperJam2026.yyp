@@ -49,7 +49,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2024.14.4.222",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"JuniperJam2026",
   "resources":[
@@ -81,6 +81,7 @@
     {"id":{"name":"obj_spell","path":"objects/obj_spell/obj_spell.yy",},},
     {"id":{"name":"obj_tower_a","path":"objects/obj_tower_a/obj_tower_a.yy",},},
     {"id":{"name":"obj_tower_b","path":"objects/obj_tower_b/obj_tower_b.yy",},},
+    {"id":{"name":"obj_tower_c_projectile","path":"objects/obj_tower_c_projectile/obj_tower_c_projectile.yy",},},
     {"id":{"name":"obj_tower_c","path":"objects/obj_tower_c/obj_tower_c.yy",},},
     {"id":{"name":"obj_tower_d","path":"objects/obj_tower_d/obj_tower_d.yy",},},
     {"id":{"name":"obj_tower_ghost","path":"objects/obj_tower_ghost/obj_tower_ghost.yy",},},
@@ -187,6 +188,7 @@
     {"id":{"name":"spr_tower_b_icon","path":"sprites/spr_tower_b_icon/spr_tower_b_icon.yy",},},
     {"id":{"name":"spr_tower_b","path":"sprites/spr_tower_b/spr_tower_b.yy",},},
     {"id":{"name":"spr_tower_c_icon","path":"sprites/spr_tower_c_icon/spr_tower_c_icon.yy",},},
+    {"id":{"name":"spr_tower_c_projectile","path":"sprites/spr_tower_c_projectile/spr_tower_c_projectile.yy",},},
     {"id":{"name":"spr_tower_c","path":"sprites/spr_tower_c/spr_tower_c.yy",},},
     {"id":{"name":"spr_tower_d_icon","path":"sprites/spr_tower_d_icon/spr_tower_d_icon.yy",},},
     {"id":{"name":"spr_tower_d","path":"sprites/spr_tower_d/spr_tower_d.yy",},},
