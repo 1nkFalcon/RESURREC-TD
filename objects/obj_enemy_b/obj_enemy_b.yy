@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_enemy_b",
-    "path":"sprites/spr_enemy_b/spr_enemy_b.yy",
+    "name":"spr_enemy_b_front",
+    "path":"sprites/spr_enemy_b_front/spr_enemy_b_front.yy",
   },
   "spriteMaskId":{
     "name":"spr_enemy",

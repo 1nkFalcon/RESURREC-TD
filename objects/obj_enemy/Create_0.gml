@@ -33,6 +33,11 @@ generatesPower = true;
 stopped = false;
 oldSpeed = 0;
 
+frontSprite = spr_enemy;
+backSprite = spr_enemy;
+orientedSprite = false;
+basexScale = 1;
+
 function take_damage(_dmg) {
 	hp -= _dmg * damageModifier;
 }

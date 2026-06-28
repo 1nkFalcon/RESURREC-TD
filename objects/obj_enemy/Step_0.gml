@@ -34,6 +34,10 @@ image_blend = make_color_hsv(0,0,100+155*hp/maxHp);
 
 var _vulnerable = vulnerableDuration > 0
 
+if _vulnerable {
+	image_blend = merge_color(image_blend,0xFF0000,0.5);
+}
+
 if _vulnerable && !vulnerable {
 	image_speed *= 4;
 	path_speed *= 0.75;
@@ -71,6 +75,21 @@ if !_stopped {
 	step++;
 	vulnerableDuration --;
 	vulnerableDuration = max(0,vulnerableDuration);
+}
+
+if orientedSprite {
+	var _prevPos = max(0,path_position - 1/path_get_length(pth_enemy))
+
+	var _xprev = path_get_x(pth_enemy,_prevPos)
+	var _yprev = path_get_y(pth_enemy,_prevPos)
+
+	var _moveDir = point_direction(_xprev,_yprev,x,y);
+
+	sprite_index = _moveDir < 180 ? backSprite : frontSprite;
+
+	show_debug_message(path_positionprevious,_moveDir);
+
+	image_xscale = _moveDir > 90 && _moveDir < 270 ? basexScale : -basexScale;
 }
 
 stopped = _stopped;

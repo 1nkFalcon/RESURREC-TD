@@ -36,9 +36,6 @@
     "name":"spr_enemy_d",
     "path":"sprites/spr_enemy_d/spr_enemy_d.yy",
   },
-  "spriteMaskId":{
-    "name":"spr_enemy",
-    "path":"sprites/spr_enemy/spr_enemy.yy",
-  },
+  "spriteMaskId":null,
   "visible":true,
 }

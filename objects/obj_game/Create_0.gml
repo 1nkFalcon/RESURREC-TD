@@ -166,7 +166,7 @@ global.TowerTypes = [
 		spr_tower_d,
 		obj_tower_d,
 		"Mortar",
-		"Hits a random single enemy within range, dealing high damage on a long cooldown.",
+		"Hits a random single enemy, dealing high damage on a decent cooldown.",
 		spr_tower_d_icon)
 ]
 

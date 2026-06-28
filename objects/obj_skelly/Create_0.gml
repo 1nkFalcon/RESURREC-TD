@@ -5,8 +5,8 @@ wheelBaseSpeed = 0.5;
 wheelRotation = 0;
 wheelSpeed = 0;
 
-wheelx = x + 128;
-wheely = y - 64;
+wheelx = x - 64;
+wheely = y - 128;
 
 speedLevel = 1;
 healthLevel = 1;
