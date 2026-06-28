@@ -79,6 +79,7 @@
     {"id":{"name":"obj_spell_d","path":"objects/obj_spell_d/obj_spell_d.yy",},},
     {"id":{"name":"obj_spell_ghost","path":"objects/obj_spell_ghost/obj_spell_ghost.yy",},},
     {"id":{"name":"obj_spell","path":"objects/obj_spell/obj_spell.yy",},},
+    {"id":{"name":"obj_title","path":"objects/obj_title/obj_title.yy",},},
     {"id":{"name":"obj_tower_a","path":"objects/obj_tower_a/obj_tower_a.yy",},},
     {"id":{"name":"obj_tower_b","path":"objects/obj_tower_b/obj_tower_b.yy",},},
     {"id":{"name":"obj_tower_c_projectile","path":"objects/obj_tower_c_projectile/obj_tower_c_projectile.yy",},},
