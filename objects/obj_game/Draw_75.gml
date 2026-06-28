@@ -8,5 +8,5 @@ if gameEnd {
 	draw_set_alpha(1);
 }
 
-draw_sprite(spr_deathcard,0,_guiWidth/2,deathcard);
-draw_sprite(spr_wincard,0,_guiWidth/2,wincard);
+draw_sprite_ext(spr_deathcard,0,_guiWidth/2,deathcard,2,2,0,c_white,1);
+draw_sprite_ext(spr_wincard,0,_guiWidth/2,wincard,2,2,0,c_white,1);

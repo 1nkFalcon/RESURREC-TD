@@ -30,9 +30,11 @@ if slowed && !place_meeting(x,y,obj_hole) {
 //var _tile = get_block_tile(tilex,tiley);
 //if instance_exists(_tile) _tile.image_blend = c_blue;
 
-image_blend = make_color_hsv(0,0,100+155*hp/maxHp);
-
 var _vulnerable = vulnerableDuration > 0
+
+image_blend = make_color_hsv(0,
+	_vulnerable ? 100 : 0,
+	100+155*hp/maxHp);
 
 if _vulnerable {
 	image_blend = merge_color(image_blend,0xFF0000,0.5);
@@ -86,8 +88,6 @@ if orientedSprite {
 	var _moveDir = point_direction(_xprev,_yprev,x,y);
 
 	sprite_index = _moveDir < 180 ? backSprite : frontSprite;
-
-	show_debug_message(path_positionprevious,_moveDir);
 
 	image_xscale = _moveDir > 90 && _moveDir < 270 ? basexScale : -basexScale;
 }
